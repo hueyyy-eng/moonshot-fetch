@@ -1100,3 +1100,24 @@ scan_date,list,symbol,chain,mcap_k,narrative,run_x_off_7d_low,pct_below_high,vol
 2026-11-28,breakouts,LiquidV,elysium,3676.2,Utilities,19.42,15.46,0.44,6.12,17.94,nodata,https://dexscreener.com/elysium/0xf8fd4b7062bba1c01d8d981e982cc80a8598a787280ce0c4ef08fee659a5217a,daily scan
 2026-11-28,breakouts,PUMPCHAN,solana,16298.1,Classic memes,511.93,2.51,0.91,-1.03,2.01,rugcheck,https://dexscreener.com/solana/DDcyemq9bkyqtC93djkwaH6VaMKCjVsoCUVGV29q7teB,daily scan
 2026-11-28,breakouts,SpaceXCoin,bsc,3061.9,Unclassified,,,0.72,247.0,1.2,goplus,https://dexscreener.com/bsc/0xEdEf79ff8b5B55A5526817aee052241b32e69C6b,daily scan
+2026-11-29,shortlist,GOATED,bsc,1361.8,Dog & animal memes,1.06,12.88,1.0,1.92,429.97,goplus,https://dexscreener.com/bsc/0xc744be8190e2A4d9058294AfE86d43ad9FB118e7,daily scan
+2026-11-29,pullback,MoonBoy,solana,822.2,Classic memes,4.73,40.63,0.96,-25.41,1.16,rugcheck,https://dexscreener.com/solana/DkNJBoh2KngPNumX5BdEakmpX2fYPNu57xZFn6C2dRE1,daily scan
+2026-11-29,momentum,DragonRiders,bsc,524.9,Unclassified,52.72,50.66,1.25,-36.09,1.11,goplus,https://dexscreener.com/bsc/0xb67Fd81f31eB695539480899D2202e1483F724a6,daily scan
+2026-11-29,momentum,Memeball,solana,1783.3,Classic memes,57.3,24.44,0.43,-9.33,1.0,rugcheck,https://dexscreener.com/solana/Br6X4CcmyiJ3Sfi5p66Arx5P1euPQrG9wGt7RknjLq83,daily scan
+2026-11-29,momentum,SpaceXCoin,bsc,625.9,Unclassified,41.2,79.78,0.64,6.62,2.79,goplus,https://dexscreener.com/bsc/0x88011D9107C6a8118aFB0a1e7ff4F376F988b846,daily scan
+2026-11-29,runners,SIS,solana,1510.1,AI,,,4.0,3781.0,0.06,nodata,https://dexscreener.com/solana/CA2YSRWEPKT4ZYztwETe28fEoJLzTBefu1vFuQezaGDn,daily scan
+2026-11-29,early watch,CIRRAVA,robinhood,282.0,Unclassified,17.01,20.32,0.0,,1.07,explorer,https://dexscreener.com/robinhood/0xd8ab56a9f59e86dd04c074136597759aad4602528d9e1f96c59b2768bd3e0e6b,daily scan
+2026-11-29,early watch,enu,solana,210.9,Unclassified,7.52,44.31,0.64,-3.79,8.85,rugcheck,https://dexscreener.com/solana/F8Ykd7drw4ytfNpG9L5r7XrRHwoYSNXFfR469U3LvjGp,daily scan
+2026-11-29,early watch,hello,solana,223.1,Unclassified,5.35,63.12,1.28,-11.12,12.47,rugcheck,https://dexscreener.com/solana/2zXQoisGWLEhdBg3tAD2RMciAwDXgqT4DKijLr4BvjUx,daily scan
+2026-11-29,early watch,KNUTS,elysium,304.9,Unclassified,73.03,80.6,1.34,10.49,1.29,nodata,https://dexscreener.com/elysium/0x5e030f0958249ffa668c5597b4ba77035fd53cc52c191f3376b15431c12bc324,daily scan
+2026-11-29,early watch,PumpMas,solana,225.1,Classic memes,2.98,6.94,0.66,12.35,14.14,rugcheck,https://dexscreener.com/solana/B1MJhdYiP3T6UqYhoiPJ1HZA1g3YxJBVFYsNJUCB5CgD,daily scan
+2026-11-29,early watch,Pеrp,elysium,258.1,Unclassified,116.24,40.53,3.14,256.0,2.13,nodata,https://dexscreener.com/elysium/0x96b6ba3866bf356be6abd0ca9f65d28b0888ae01934fd0a8a6fc07fae5cb5caa,daily scan
+2026-11-29,early watch,QUIV,robinhood,250.5,Unclassified,15.12,24.68,0.0,,1.08,explorer,https://dexscreener.com/robinhood/0x9ead29623a3fbcee279f90ef08890618c2091d295f6f64f6f21926e5a0d3e16e,daily scan
+2026-11-29,early watch,STEADY,solana,200.4,Launchpad / infra,8.75,59.62,1.03,17.46,1.01,rugcheck,https://dexscreener.com/solana/FA2wage4WKTwYgtPmkaxsegNYze7Anje4bYzZLHyMTkA,daily scan
+2026-11-29,early watch,UNSEEN,elysium,401.7,Unclassified,137.07,42.09,1.33,10.34,1.31,nodata,https://dexscreener.com/elysium/0xc405f5a1878e005804ee20b3b0007860aefb552f58cb54b056ecbb8c39ca6d89,daily scan
+2026-11-29,early watch,WW,solana,446.8,Unclassified,1.98,42.94,0.29,25.23,10.33,rugcheck,https://dexscreener.com/solana/pJxgZmuDyERjCvi1eTNfKCyHHmnnpGwuTLqTf63p6oa,daily scan
+2026-11-29,early watch,蚂蚁,bsc,486.0,AI,11.71,44.03,0.24,14.16,10.87,goplus,https://dexscreener.com/bsc/0x2000049628C28ED6cBDdD840BF73BA00BE588421,daily scan
+2026-11-29,breakouts,e/acc,elysium,3680.2,AI,8.71,71.82,2.25,37.33,24.33,nodata,https://dexscreener.com/elysium/0xc0be17156606216257c638d839c1dd6d43955a565e0b3d6c568d79ebe82cf84c,daily scan
+2026-11-29,breakouts,LiquidV,elysium,2797.8,Utilities,9.84,34.01,1.24,-12.57,18.88,nodata,https://dexscreener.com/elysium/0xf8fd4b7062bba1c01d8d981e982cc80a8598a787280ce0c4ef08fee659a5217a,daily scan
+2026-11-29,breakouts,PUMPCHAN,solana,11408.5,Classic memes,374.12,39.38,0.52,-13.97,2.95,nodata,https://dexscreener.com/solana/DDcyemq9bkyqtC93djkwaH6VaMKCjVsoCUVGV29q7teB,daily scan
+2026-11-29,breakouts,Snowball,robinhood,5035.9,Unclassified,198.02,7.94,1.0,159.0,1.65,explorer,https://dexscreener.com/robinhood/0x1753a76dba2d69e52873358462717e1b2f26232d90a2e2d70c9e918d6faed189,daily scan
