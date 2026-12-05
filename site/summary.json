@@ -1,7 +1,7 @@
 {
- "now": "2026-12-05 11:10 SGT",
- "slot": "am",
- "cand_at": "2026-12-05 11:10 SGT",
+ "now": "2026-12-05 23:26 SGT",
+ "slot": "pm",
+ "cand_at": "2026-12-05 23:26 SGT",
  "tokens_carried": false,
  "stale": [],
  "notes": [
@@ -19,7 +19,7 @@
   "discovery": "partial",
   "geckoterminal": "ok",
   "rugcheck": "ok",
-  "goplus": "partial",
+  "goplus": "ok",
   "blockscout": "ok",
   "reprice": "ok"
  },
@@ -39,39 +39,46 @@
    "eos",
    "mantle"
   ],
-  "new": [
-   "base",
-   "flare",
-   "mantle",
-   "stellar"
-  ],
-  "dropped": [
-   "sui"
-  ],
+  "new": [],
+  "dropped": [],
   "hottest": {
-   "s": "starknet",
-   "n": "Starknet",
-   "dr": 4.73,
-   "dr30": 6.91
+   "s": "hydradx",
+   "n": "Hydradx",
+   "dr": 3.64,
+   "dr30": 5.15
   }
  },
  "tokens": {
-  "total": 158,
-  "band_m": 45,
+  "total": 159,
+  "band_m": 41,
   "candle_or_wallet_coverage_pct": 100,
-  "nodata": 25
+  "nodata": 31
  },
  "shortlist": [
   {
+   "sym": "NIO",
+   "c": "solana",
+   "mc": 1002.5,
+   "nar": "Unclassified",
+   "run": 2.77,
+   "retr": 58.37,
+   "acc": 0.36,
+   "c6": -6.65,
+   "age": 44.91,
+   "sec": "rugcheck",
+   "pa": "B4Wmjc6PvjCtU3qSVS3eTT9Mr4M5V5jBkRQctWANTc71",
+   "score": 30
+  },
+  {
    "sym": "DCTY",
    "c": "solana",
-   "mc": 642.4,
+   "mc": 609.9,
    "nar": "Unclassified",
    "run": 1.24,
    "retr": 96.81,
-   "acc": 1.71,
-   "c6": -21.51,
-   "age": 45.94,
+   "acc": 0.44,
+   "c6": -2.35,
+   "age": 46.45,
    "sec": "rugcheck",
    "pa": "DChXQ4qFPpNPEDfZLNiwvPhrVuuFGfqEDLAAZbiZHUWf",
    "score": 20
@@ -79,370 +86,323 @@
   {
    "sym": "GM",
    "c": "bsc",
-   "mc": 824.8,
+   "mc": 750.8,
    "nar": "Classic memes",
    "run": 1.1,
    "retr": 90.62,
-   "acc": 2.05,
-   "c6": -7.65,
-   "age": 66.24,
+   "acc": 0.92,
+   "c6": -10.9,
+   "age": 66.75,
    "sec": "goplus",
    "pa": "0xfd55bE774Ea18067bD06A6AeD49fb1cC4Ad966e9",
    "score": 20
   },
   {
-   "sym": "牛逼",
-   "c": "bsc",
-   "mc": 677.3,
-   "nar": "Dog & animal memes",
-   "run": 1.43,
-   "retr": 91.67,
-   "acc": 0.71,
-   "c6": -12.15,
-   "age": 25.94,
-   "sec": "goplus",
-   "pa": "0xae1031AB8dDec5930184cc747e5261dEbD756c4A",
-   "score": 20
-  },
-  {
    "sym": "HIMS",
    "c": "robinhood",
-   "mc": 1304.9,
+   "mc": 1321.8,
    "nar": "Tokenised equities",
    "run": 1.06,
    "retr": 44.27,
-   "acc": 3.08,
-   "c6": -3.3,
-   "age": 88.57,
+   "acc": 1.19,
+   "c6": -1.47,
+   "age": 89.08,
    "sec": "explorer",
    "pa": "0xd10E6245961D697d975963682ECe9979E9917fBC",
    "score": 10
+  },
+  {
+   "sym": "JUGGERNAUT",
+   "c": "robinhood",
+   "mc": 1520.7,
+   "nar": "Classic memes",
+   "run": 1.31,
+   "retr": 50.88,
+   "acc": 0.98,
+   "c6": -9.66,
+   "age": 167.59,
+   "sec": "explorer",
+   "pa": "0x588b0785f50063260003B7790C42f1eF74902746",
+   "score": 15
   }
  ],
  "shortlist_new": [
-  "DCTY",
-  "GM",
-  "HIMS",
-  "牛逼"
+  "JUGGERNAUT",
+  "NIO"
  ],
  "shortlist_dropped": [
-  "ICP",
-  "LMEOW",
-  "NIO",
-  "Rings"
+  "牛逼"
  ],
  "pullback": [
   {
-   "sym": "Pois",
-   "c": "solana",
-   "mc": 1689.6,
-   "nar": "Unclassified",
-   "run": 20.15,
-   "retr": 47.55,
-   "acc": 0.67,
-   "c6": -13.5,
-   "age": 435.84,
-   "sec": "rugcheck",
-   "pa": "3qCiZdvg6GeU9jr3f57het9FDVuKej4zv5ZeJhmDmpXL",
-   "score": 40
-  },
-  {
    "sym": "XMAS",
    "c": "solana",
-   "mc": 788.2,
+   "mc": 674.8,
    "nar": "Dog & animal memes",
    "run": 6.2,
    "retr": 41.48,
-   "acc": 2.4,
-   "c6": 127.0,
-   "age": 16.18,
+   "acc": 0.62,
+   "c6": -30.54,
+   "age": 16.69,
    "sec": "rugcheck",
    "pa": "CmNhLREBrAe4h5AjXqmq9uYgX4nAcoGwiwA9GSdLpuL6",
    "score": 20
   }
  ],
- "pullback_new": [
-  "Pois",
-  "XMAS"
- ],
+ "pullback_new": [],
  "pullback_dropped": [
-  "QI"
+  "Pois"
  ],
  "igniting": [],
  "momentum": [],
  "momentum_new": [],
- "momentum_dropped": [
-  "ChildSpaceX"
- ],
+ "momentum_dropped": [],
  "runners": [],
  "runners_new": [],
  "runners_dropped": [],
  "early": [
   {
+   "sym": "Jesus",
+   "c": "solana",
+   "mc": 388.1,
+   "nar": "Unclassified",
+   "run": 29.34,
+   "retr": 69.65,
+   "acc": 0.22,
+   "c6": -20.63,
+   "age": 1.35,
+   "sec": "rugcheck",
+   "pa": "6QBZTrQjWFe5o57yVivdHbjizXoWRV4pw5nZ9iCSgBby",
+   "score": 50
+  },
+  {
    "sym": "TCC",
    "c": "bsc",
-   "mc": 437.9,
+   "mc": 452.3,
    "nar": "Unclassified",
    "run": 9.7,
    "retr": 82.18,
-   "acc": 0.99,
-   "c6": -22.69,
-   "age": 4.44,
+   "acc": 0.7,
+   "c6": -2.9,
+   "age": 4.95,
    "sec": "goplus",
    "pa": "0x84D0a51B5aCed91014c1e09e488C0BF908EF420C",
    "score": 40
   },
   {
+   "sym": "小蚂蚁",
+   "c": "bsc",
+   "mc": 202.7,
+   "nar": "Unclassified",
+   "run": 11.23,
+   "retr": 92.73,
+   "acc": 0.52,
+   "c6": -7.51,
+   "age": 3.14,
+   "sec": "goplus",
+   "pa": "0x7DDefB4631EF271665e78CD0D82b84778fCc629f",
+   "score": 35
+  },
+  {
    "sym": "HOGE",
    "c": "solana",
-   "mc": 434.4,
+   "mc": 415.3,
    "nar": "Dog & animal memes",
    "run": 3.79,
    "retr": 77.38,
-   "acc": 3.44,
-   "c6": 91.59,
-   "age": 19.78,
+   "acc": 0.29,
+   "c6": 6.18,
+   "age": 20.29,
    "sec": "rugcheck",
    "pa": "7CNC9gGegzEfFK8fLXiYUhdtMEeFPQZoND56U1Mxhnor",
    "score": 20
   },
   {
-   "sym": "MoonBoy",
+   "sym": "LEAN",
    "c": "solana",
-   "mc": 350.2,
-   "nar": "Classic memes",
-   "run": 1.82,
-   "retr": 75.16,
-   "acc": 0.87,
-   "c6": -31.73,
-   "age": 7.21,
+   "mc": 489.1,
+   "nar": "Unclassified",
+   "run": 25.18,
+   "retr": 69.61,
+   "acc": 0.66,
+   "c6": -2.35,
+   "age": 7.58,
    "sec": "rugcheck",
-   "pa": "DkNJBoh2KngPNumX5BdEakmpX2fYPNu57xZFn6C2dRE1",
+   "pa": "6VxucyJRTbi6WzX3wSZe4bpW5eHHC4EeJrCcsJXhynPw",
    "score": 20
   },
   {
    "sym": "PINO",
    "c": "solana",
-   "mc": 293.0,
+   "mc": 286.1,
    "nar": "AI",
    "run": 1.27,
    "retr": 55.96,
-   "acc": 1.5,
-   "c6": -16.9,
-   "age": 66.23,
+   "acc": 0.4,
+   "c6": -0.92,
+   "age": 66.74,
    "sec": "rugcheck",
    "pa": "BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD",
    "score": 20
   },
   {
-   "sym": "DIGS",
-   "c": "solana",
-   "mc": 221.6,
-   "nar": "Utilities",
-   "run": 1.17,
-   "retr": 51.63,
-   "acc": 0.57,
-   "c6": -14.49,
-   "age": 37.54,
-   "sec": "rugcheck",
-   "pa": "3mxDjdZ1gAe5HziC4dj4UnLdXJ5DBcC9jsSYq55mFyKg",
+   "sym": "SAFU",
+   "c": "bsc",
+   "mc": 303.2,
+   "nar": "KOL / personality",
+   "run": 1.36,
+   "retr": 81.15,
+   "acc": 1.44,
+   "c6": -7.25,
+   "age": 55.79,
+   "sec": "goplus",
+   "pa": "0x13b86Fcf85C9C8F5C36593822D216B8893C25450",
    "score": 20
   },
   {
-   "sym": "MRV",
+   "sym": "QINX",
    "c": "robinhood",
-   "mc": 227.5,
+   "mc": 292.7,
    "nar": "Unclassified",
-   "run": 13.94,
-   "retr": 45.71,
+   "run": 14.1,
+   "retr": 36.56,
    "acc": 0.0,
    "c6": null,
-   "age": 1.13,
+   "age": 1.08,
    "sec": "explorer",
-   "pa": "0x0c987b652d19fdc6cc25b61abb9773f381a72369a12a4d84aebe8d95ae284c71",
+   "pa": "0x51606b2164a1641101a508c2780b28cf97216cb4890952046ae1807e9c7527d9",
    "score": 20
   },
   {
-   "sym": "ORCLc",
+   "sym": "USDL",
    "c": "base",
-   "mc": 330.6,
-   "nar": "Tokenised equities",
+   "mc": 474.4,
+   "nar": "Stablecoins",
    "run": 1.05,
-   "retr": 26.05,
-   "acc": 0.72,
-   "c6": -2.69,
-   "age": 43.71,
+   "retr": 21.36,
+   "acc": 0.94,
+   "c6": 0.01,
+   "age": 311.91,
    "sec": "goplus",
-   "pa": "0x62B5452E80E50B047dcF6dd3Fb6a1D266C678eB5",
+   "pa": "0x98637C29AbC801001c63fb0E3B94F27A65B610AC",
    "score": 15
+  },
+  {
+   "sym": "ICP",
+   "c": "base",
+   "mc": 462.5,
+   "nar": "AI",
+   "run": 1.0,
+   "retr": 41.59,
+   "acc": 1.14,
+   "c6": -5.4,
+   "age": 44.51,
+   "sec": "goplus",
+   "pa": "0x3ECA1A7D881E12D2C7D8111269CEa0bcbF12192a",
+   "score": 5
+  },
+  {
+   "sym": "TAIL",
+   "c": "elysium",
+   "mc": 245.2,
+   "nar": "AI",
+   "run": 1.42,
+   "retr": 77.48,
+   "acc": 0.31,
+   "c6": -16.46,
+   "age": 11.55,
+   "sec": "nodata",
+   "pa": "0xa0a8824951f5e0ad148bf0a24edfc9012c10d952ad1357002bbe666750bbd079",
+   "score": 5
   },
   {
    "sym": "HOODc",
    "c": "base",
-   "mc": 372.2,
+   "mc": 365.0,
    "nar": "Tokenised equities",
    "run": 1.07,
    "retr": 20.19,
-   "acc": 0.99,
-   "c6": -4.08,
-   "age": 23.71,
+   "acc": 1.05,
+   "c6": -3.04,
+   "age": 24.22,
    "sec": "goplus",
    "pa": "0x25B45fF27bd03dAfa0C0bf458762FFD0911fA9de",
-   "score": 10
-  },
-  {
-   "sym": "HEY",
-   "c": "robinhood",
-   "mc": 401.3,
-   "nar": "Unclassified",
-   "run": 1.73,
-   "retr": 70.8,
-   "acc": 0.5,
-   "c6": -27.56,
-   "age": 86.34,
-   "sec": "explorer",
-   "pa": "0x1f0da4872bea85b2f95064d1c89671a5e578d114c375597d23962a0579771d16",
-   "score": 5
-  },
-  {
-   "sym": "OAK",
-   "c": "robinhood",
-   "mc": 295.6,
-   "nar": "Unclassified",
-   "run": 1.33,
-   "retr": 78.03,
-   "acc": 1.26,
-   "c6": 22.04,
-   "age": 32.87,
-   "sec": "explorer",
-   "pa": "0xdb324dde34ef01debe23f8f8ab4bb6053154b5dea8646dec9d8ea65e414fad59",
-   "score": 5
-  },
-  {
-   "sym": "GIGATENEV",
-   "c": "robinhood",
-   "mc": 300.5,
-   "nar": "Unclassified",
-   "run": 1.19,
-   "retr": 85.7,
-   "acc": 1.3,
-   "c6": 2.18,
-   "age": 56.33,
-   "sec": "explorer",
-   "pa": "0xe96c99be1ffcc204714ebce32870ab12b8b362308fa50b9352c03b2486a5d448",
-   "score": 5
+   "score": 0
   }
  ],
  "early_new": [
-  "GIGATENEV",
-  "HEY",
-  "MRV",
-  "MoonBoy",
-  "TCC"
+  "ICP",
+  "Jesus",
+  "LEAN",
+  "QINX",
+  "SAFU",
+  "TAIL",
+  "USDL",
+  "小蚂蚁"
  ],
  "breakouts": [
   {
-   "sym": "KURO",
-   "c": "ethereum",
-   "mc": 8110.3,
-   "nar": "Unclassified",
-   "run": 3121.54,
-   "retr": 33.8,
-   "acc": 0.01,
-   "c6": 1.28,
-   "age": 3.72,
-   "sec": "goplus",
-   "pa": "0x42b7c27aed066002c44b45614257b06778df8b6a9d2c0a66bd68559a0e66a263",
-   "score": 70
+   "sym": "QI",
+   "c": "solana",
+   "mc": 3025.9,
+   "nar": "Utilities",
+   "run": 29.46,
+   "retr": 27.53,
+   "acc": 0.72,
+   "c6": -25.52,
+   "age": 1.47,
+   "sec": "rugcheck",
+   "pa": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp",
+   "score": 50
   },
   {
    "sym": "巴菲特人生",
    "c": "bsc",
-   "mc": 7571.4,
+   "mc": 8904.8,
    "nar": "Unclassified",
    "run": 478.51,
    "retr": 12.67,
-   "acc": 0.91,
-   "c6": 2.41,
-   "age": 2.82,
+   "acc": 0.93,
+   "c6": 4.32,
+   "age": 3.33,
    "sec": "goplus",
    "pa": "0xdC78D966dF09713AaB7Ae8D648B83cF5a4a5F5ab",
    "score": 35
-  },
-  {
-   "sym": "QI",
-   "c": "solana",
-   "mc": 3168.4,
-   "nar": "Utilities",
-   "run": null,
-   "retr": null,
-   "acc": 0.83,
-   "c6": 15.68,
-   "age": 0.96,
-   "sec": "rugcheck",
-   "pa": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp",
-   "score": 30
-  },
-  {
-   "sym": "PUFFOO",
-   "c": "base",
-   "mc": 13869.9,
-   "nar": "Unclassified",
-   "run": 4793.34,
-   "retr": 20.06,
-   "acc": 0.69,
-   "c6": 54.06,
-   "age": 1.09,
-   "sec": "goplus",
-   "pa": "0xbf79e268e271f42936e51a37fa32f1eb0ce2259b1d63a14965c8d755fd450368",
-   "score": 30
   }
  ],
  "second_look": [
   {
-   "sym": "QI",
-   "c": "solana",
-   "mc": 3168.4,
-   "nar": "Utilities",
-   "run": null,
-   "retr": null,
-   "acc": 0.83,
-   "c6": 15.68,
-   "age": 0.96,
-   "sec": "rugcheck",
-   "pa": "BW6QDjTJVoAZ54niFH7Wr7fcKBWcx6VHpmESXJ8FguUp",
+   "sym": "Pois",
+   "c": "robinhood",
+   "mc": 367.6,
+   "nar": "Unclassified",
+   "run": 11.01,
+   "retr": 15.8,
+   "acc": 0.86,
+   "c6": 53.32,
+   "age": 1.13,
+   "sec": "explorer",
+   "pa": "0x86f4443181b59520d178272c16f1def138bd6a2fd496600b024a3a8873c8d815",
    "score": 30
   }
  ],
- "wider_search": 3,
+ "wider_search": 1,
  "honeypots_new": [
-  "IDOL"
+  "LBTC"
  ],
  "track": {
-  "logged": 230,
+  "logged": 231,
   "new_rows": [
    [
-    "HIMS",
+    "JUGGERNAUT",
     "S"
-   ],
-   [
-    "Pois",
-    "P"
-   ],
-   [
-    "XMAS",
-    "P"
    ]
   ],
   "best_x": 223.14,
   "median_peak_x": 1.08,
   "hit_2x_today": [],
   "to_zero_today": [
-   "CATTLEAXE (solana)",
-   "LAUNCH (solana)",
-   "CHILL (solana)",
-   "ZOTH (solana)",
-   "Pikachu (bsc)"
+   "ANT (robinhood)"
   ],
   "repriced": true
  },
@@ -450,20 +410,15 @@
   "logged": 87,
   "new_rows": [],
   "hit_2x_today": [],
-  "to_zero_today": [
-   "ZOTH (solana)"
-  ]
+  "to_zero_today": []
  },
  "momentum_track": {
   "logged": 163,
   "new_rows": [],
-  "hit_2x_today": [
-   "ChildSpaceX (bsc)"
-  ],
+  "hit_2x_today": [],
   "to_zero_today": [
-   "Pumpkin (bsc)",
-   "BTC (solana)",
-   "CHILL (solana)"
+   "ANT (robinhood)",
+   "ChildSpaceX (bsc)"
   ]
  },
  "runners_track": {
@@ -471,86 +426,56 @@
   "new_rows": [],
   "hit_2x_today": [],
   "to_zero_today": [
-   "UCASH (solana)",
-   "Jimmies (solana)",
-   "Grodia (solana)",
-   "SIS (solana)",
-   "Dogetimus (solana)"
+   "CSI (solana)"
   ]
  },
  "early_track": {
-  "logged": 192,
+  "logged": 198,
   "new_rows": [
-   "TCC",
-   "MoonBoy",
-   "MRV",
-   "HEY"
+   "Jesus",
+   "LEAN",
+   "QINX",
+   "USDL",
+   "ICP",
+   "TAIL"
   ],
-  "hit_2x_today": [
-   "VOL (hyperevm)"
-  ],
+  "hit_2x_today": [],
   "to_zero_today": [
-   "咪好 (solana)",
-   "CHILL (solana)",
-   "YLY (bsc)",
-   "CROWD (solana)",
-   "WOLVERINU (robinhood)"
+   "PairLedger (robinhood)",
+   "MRV (robinhood)"
   ]
  },
  "breakouts_track": {
   "logged": 72,
-  "new_rows": [
-   "QI",
-   "PUFFOO"
-  ],
+  "new_rows": [],
   "hit_2x_today": [],
   "to_zero_today": [
-   "UCASH (solana)",
-   "FIONA (robinhood)"
+   "ANT (robinhood)",
+   "MONTRA (robinhood)"
   ]
  },
  "control": {
-  "rows": 825,
+  "rows": 826,
   "median_peak_x": 1.0,
   "hit_2x_today": [
-   "Pois (solana)",
-   "ChildSpaceX (bsc)",
-   "PUFFOO (base)"
+   "JOB (solana)"
   ],
   "to_zero_today": [
-   "SharkTank (solana)",
-   "CLAUD (solana)",
-   "OWLDACITY (solana)",
-   "CATONICE (solana)",
-   "GDC (solana)",
-   "MI (solana)",
-   "CATTLEAXE (solana)",
-   "MAYA (solana)",
-   "SI (solana)",
-   "Something (solana)",
-   "HYPERCHAN (solana)",
-   "HEXN (solana)",
-   "Pumpkin (bsc)",
-   "SPHERE (solana)",
-   "ANONVOYAGE (solana)",
-   "SLOP (solana)",
-   "AMD (solana)",
-   "BTC (solana)",
-   "A/ACC (elysium)",
-   "CHILL (solana)",
-   "OnlyCats (solana)",
-   "ep/acc (elysium)",
-   "UCASH (solana)",
-   "FIONA (robinhood)",
-   "Jimmies (solana)",
-   "Grodia (solana)",
-   "SIS (solana)",
-   "Dogetimus (solana)",
-   "BNBunnies (bsc)",
-   "Warren (robinhood)",
-   "XMAS (robinhood)",
-   "Pikachu (bsc)",
-   "GDEBT (robinhood)"
+   "A1 (solana)",
+   "OWLNIGHT (solana)",
+   "SUPMKT (solana)",
+   "VEILTRUMP (solana)",
+   "dopewif (solana)",
+   "TRUMP (solana)",
+   "ELON2028 (solana)",
+   "ANT (robinhood)",
+   "GIGAHUG (solana)",
+   "CSI (solana)",
+   "PUNANI (solana)",
+   "中国证券 (bsc)",
+   "Fortnite2 (ethereum)",
+   "ChildSpaceX (bsc)",
+   "BUNKER (ethereum)"
   ]
  },
  "changed": true,
