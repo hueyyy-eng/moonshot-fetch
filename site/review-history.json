@@ -119,5 +119,79 @@
    "second_look": 32.9,
    "wider": 10.0
   }
+ },
+ {
+  "review": "2026-12-06",
+  "taken": "2026-12-06 10:28 SGT",
+  "k": {
+   "lists": {
+    "S": {
+     "n": 136,
+     "hit2": 18.4,
+     "down50": 63.2,
+     "recommended": -6.7
+    },
+    "P": {
+     "n": 87,
+     "hit2": 17.2,
+     "down50": 88.5,
+     "recommended": -22.2
+    },
+    "I": {
+     "n": 79,
+     "hit2": 36.7,
+     "down50": 88.6,
+     "recommended": -13.8
+    },
+    "M": {
+     "n": 139,
+     "hit2": 27.3,
+     "down50": 92.8,
+     "recommended": -44.2
+    },
+    "U": {
+     "n": 20,
+     "hit2": 0.0,
+     "down50": 100.0,
+     "recommended": -94.7
+    },
+    "E": {
+     "n": 179,
+     "hit2": 11.2,
+     "down50": 67.0,
+     "recommended": -34.8
+    },
+    "B": {
+     "n": 72,
+     "hit2": 15.3,
+     "down50": 70.8,
+     "recommended": -28.1
+    },
+    "R": {
+     "n": 773,
+     "hit2": 17.9,
+     "down50": 80.9,
+     "recommended": -40.0
+    }
+   },
+   "score": {
+    "0–20": 3.8,
+    "20–40": 18.6,
+    "40–60": 18.9,
+    "60–100": 30.8
+   },
+   "runners": 12.1,
+   "social": 31.0,
+   "asset_doubled": 2,
+   "tiers": {
+    "Micro $50–100k": 13.7,
+    "Micro $100–200k": 16.6,
+    "Early $200–350k": 16.4,
+    "Early $350–500k": 18.8
+   },
+   "breakouts": 27.1,
+   "second_look": 29.0,
+   "wider": 10.7
+  }
  }
 ]
