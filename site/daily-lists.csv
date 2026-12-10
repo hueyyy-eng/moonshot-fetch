@@ -1531,3 +1531,22 @@ scan_date,list,symbol,chain,mcap_k,narrative,run_x_off_7d_low,pct_below_high,vol
 2026-12-10,breakouts,PQPEPE,ethereum,2830.7,Dog & animal memes,,,0.57,17.0,1.08,goplus,https://dexscreener.com/ethereum/0xaf75155dead30e89e2815d9594e7ce95e3b3bdaa3f4a8b58d712b045d9f3d736,evening scan
 2026-12-10,breakouts,SS,robinhood,23417.3,Dog & animal memes,,,0.36,0.45,0.98,explorer,https://dexscreener.com/robinhood/0xf082ad0b0ba3c648b0f8e0a457e9eec4a0542ba4a6f73142d63f501a849fb92a,evening scan
 2026-12-10,breakouts,XMR,bsc,2869.8,Unclassified,70.92,2.96,0.98,35.78,1.31,goplus,https://dexscreener.com/bsc/0x48C626046c0f66EE00294B119b922e5c202461dC,evening scan
+2026-12-11,shortlist,APE,robinhood,1016.4,Dog & animal memes,1.26,64.33,0.0,-0.7,45.97,explorer,https://dexscreener.com/robinhood/0xdf0d52d5a2d5c9ac2e2e0d61641b11909f5a7b5eea1e9cee75c886cb6cc5edb1,evening scan
+2026-12-11,shortlist,AU79,solana,1140.1,Classic memes,2.94,32.61,2.23,37.57,507.01,rugcheck,https://dexscreener.com/solana/CqmwcyB7fGor8z7As56yXBQzWjy7MnACtmj6wuLHgV5H,evening scan
+2026-12-11,shortlist,CHUMP,robinhood,684.7,Dog & animal memes,2.15,81.4,1.02,-28.73,132.78,explorer,https://dexscreener.com/robinhood/0x714442e9A611f8561A7dF108D6d925132937cFb8,evening scan
+2026-12-11,shortlist,FUNNY,solana,685.3,Classic memes,2.29,9.09,1.56,58.3,9.23,rugcheck,https://dexscreener.com/solana/DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc,evening scan
+2026-12-11,shortlist,LEAN,solana,558.2,Unclassified,1.95,54.07,1.14,-10.52,12.84,rugcheck,https://dexscreener.com/solana/6VxucyJRTbi6WzX3wSZe4bpW5eHHC4EeJrCcsJXhynPw,evening scan
+2026-12-11,shortlist,SDLR,ethereum,726.3,Unclassified,1.09,12.68,1.01,-3.37,113.51,goplus,https://dexscreener.com/ethereum/0x32B16Ffa899aC5fD40d798AbbAfb4EE59de88Fb1,evening scan
+2026-12-11,pullback,MEH,ethereum,654.8,Unclassified,132.77,46.2,0.36,3.19,764.52,goplus,https://dexscreener.com/ethereum/0xBF00C4EAce0C7c0e014f73077b4511b832f315B3,evening scan
+2026-12-11,igniting,AU79,solana,1140.1,Classic memes,2.94,32.61,2.23,37.57,507.01,rugcheck,https://dexscreener.com/solana/CqmwcyB7fGor8z7As56yXBQzWjy7MnACtmj6wuLHgV5H,evening scan
+2026-12-11,igniting,FUNNY,solana,685.3,Classic memes,2.29,9.09,1.56,58.3,9.23,rugcheck,https://dexscreener.com/solana/DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc,evening scan
+2026-12-11,momentum,CLAWDE,robinhood,1405.6,Dog & animal memes,101.03,26.0,0.96,-27.02,1.85,nodata,https://dexscreener.com/robinhood/0x2843b33f042108d22423760e183522b9832a06ac0ffa6a27e60626e4c00a4bc8,evening scan
+2026-12-11,momentum,RATS,bsc,659.2,Classic memes,14.37,21.55,0.69,19.85,2.43,goplus,https://dexscreener.com/bsc/0xC87F80FfD7847c0E4F4Aca38C6810608fE5A2461,evening scan
+2026-12-11,momentum,TWO,solana,1475.1,Unclassified,42.2,32.22,0.82,-32.89,1.34,rugcheck,https://dexscreener.com/solana/HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo,evening scan
+2026-12-11,runners,QLAUDIA,solana,602.3,Unclassified,,,4.0,1924.0,0.13,rugcheck,https://dexscreener.com/solana/6WZsMoQwfnF8BocbDChFhjk6eX7tG8x6Fz9zfiY93jc8,evening scan
+2026-12-11,early watch,FOLD,solana,375.9,Unclassified,27.3,26.13,0.61,20.57,9.63,rugcheck,https://dexscreener.com/solana/7X13sNKSTbmhTwDGcSBHJhVNWwRkFf3J1rEqVrzvZh2y,evening scan
+2026-12-11,early watch,KALOS,elysium,432.1,Launchpad / infra,55.42,49.96,0.54,26.91,1.06,nodata,https://dexscreener.com/elysium/0xa10f98cd796e9044e02fc0559569b2f0e349486a95dba954f262b820eee7b92a,evening scan
+2026-12-11,early watch,LAURA,solana,371.4,KOL / personality,96.22,65.61,2.14,11.85,5.07,rugcheck,https://dexscreener.com/solana/8XaK2NrSqHPvKPEAGb8emmzZn9iRQ2QPcxDcqT8picfW,evening scan
+2026-12-11,early watch,Punch,solana,438.5,Dog & animal memes,1.9,58.64,1.07,-10.49,308.47,rugcheck,https://dexscreener.com/solana/A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq,evening scan
+2026-12-11,early watch,牛逼,bsc,404.6,Dog & animal memes,1.33,88.41,1.03,-2.48,31.71,goplus,https://dexscreener.com/bsc/0xae1031AB8dDec5930184cc747e5261dEbD756c4A,evening scan
+2026-12-11,breakouts,CLAUDIA,ethereum,2683.9,Unclassified,4324.65,26.82,0.12,57.79,2.55,goplus,https://dexscreener.com/ethereum/0x51fda61d2b7e6510a1e0a1aedd3262117accb692c3214db0695ea920b0095ec0,evening scan
