@@ -1535,18 +1535,37 @@ scan_date,list,symbol,chain,mcap_k,narrative,run_x_off_7d_low,pct_below_high,vol
 2026-12-11,shortlist,AU79,solana,1140.1,Classic memes,2.94,32.61,2.23,37.57,507.01,rugcheck,https://dexscreener.com/solana/CqmwcyB7fGor8z7As56yXBQzWjy7MnACtmj6wuLHgV5H,evening scan
 2026-12-11,shortlist,CHUMP,robinhood,684.7,Dog & animal memes,2.15,81.4,1.02,-28.73,132.78,explorer,https://dexscreener.com/robinhood/0x714442e9A611f8561A7dF108D6d925132937cFb8,evening scan
 2026-12-11,shortlist,FUNNY,solana,685.3,Classic memes,2.29,9.09,1.56,58.3,9.23,rugcheck,https://dexscreener.com/solana/DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc,evening scan
+2026-12-11,shortlist,GOATED,bsc,996.1,Dog & animal memes,1.1,35.62,0.85,-1.0,442.36,goplus,https://dexscreener.com/bsc/0xc744be8190e2A4d9058294AfE86d43ad9FB118e7,daily scan
 2026-12-11,shortlist,LEAN,solana,558.2,Unclassified,1.95,54.07,1.14,-10.52,12.84,rugcheck,https://dexscreener.com/solana/6VxucyJRTbi6WzX3wSZe4bpW5eHHC4EeJrCcsJXhynPw,evening scan
+2026-12-11,shortlist,OVPP,base,563.5,Unclassified,1.76,56.95,0.52,-6.31,269.1,goplus,https://dexscreener.com/base/0xe2444fAa67022125A059c19d5737D8e4Dad251fA,daily scan
 2026-12-11,shortlist,SDLR,ethereum,726.3,Unclassified,1.09,12.68,1.01,-3.37,113.51,goplus,https://dexscreener.com/ethereum/0x32B16Ffa899aC5fD40d798AbbAfb4EE59de88Fb1,evening scan
+2026-12-11,pullback,CHUMP,robinhood,628.0,Dog & animal memes,3.63,68.68,0.92,-26.54,133.34,explorer,https://dexscreener.com/robinhood/0x714442e9A611f8561A7dF108D6d925132937cFb8,daily scan
 2026-12-11,pullback,MEH,ethereum,654.8,Unclassified,132.77,46.2,0.36,3.19,764.52,goplus,https://dexscreener.com/ethereum/0xBF00C4EAce0C7c0e014f73077b4511b832f315B3,evening scan
+2026-12-11,pullback,PINO,solana,1122.9,AI,5.1,41.94,1.31,-24.56,72.57,rugcheck,https://dexscreener.com/solana/BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD,daily scan
 2026-12-11,igniting,AU79,solana,1140.1,Classic memes,2.94,32.61,2.23,37.57,507.01,rugcheck,https://dexscreener.com/solana/CqmwcyB7fGor8z7As56yXBQzWjy7MnACtmj6wuLHgV5H,evening scan
 2026-12-11,igniting,FUNNY,solana,685.3,Classic memes,2.29,9.09,1.56,58.3,9.23,rugcheck,https://dexscreener.com/solana/DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc,evening scan
 2026-12-11,momentum,CLAWDE,robinhood,1405.6,Dog & animal memes,101.03,26.0,0.96,-27.02,1.85,nodata,https://dexscreener.com/robinhood/0x2843b33f042108d22423760e183522b9832a06ac0ffa6a27e60626e4c00a4bc8,evening scan
 2026-12-11,momentum,RATS,bsc,659.2,Classic memes,14.37,21.55,0.69,19.85,2.43,goplus,https://dexscreener.com/bsc/0xC87F80FfD7847c0E4F4Aca38C6810608fE5A2461,evening scan
+2026-12-11,momentum,SPARK,bsc,807.3,Unclassified,24.78,57.79,1.01,-0.5,1.86,goplus,https://dexscreener.com/bsc/0x16b8FA24C8B092805281d74bd8cADA91C109dB4A,daily scan
 2026-12-11,momentum,TWO,solana,1475.1,Unclassified,42.2,32.22,0.82,-32.89,1.34,rugcheck,https://dexscreener.com/solana/HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo,evening scan
+2026-12-11,runners,BITPE,solana,1520.4,Gold / BTC proxies,,,0.95,-10.03,0.66,rugcheck,https://dexscreener.com/solana/BMjsP7h1TerxAipU2sakiEw2T1NnriVhHYfSEK3CZ5Ds,daily scan
 2026-12-11,runners,QLAUDIA,solana,602.3,Unclassified,,,4.0,1924.0,0.13,rugcheck,https://dexscreener.com/solana/6WZsMoQwfnF8BocbDChFhjk6eX7tG8x6Fz9zfiY93jc8,evening scan
+2026-12-11,early watch,AVGOc,base,338.3,Tokenised equities,1.06,13.75,0.73,0.4,50.3,goplus,https://dexscreener.com/base/0x086A1447D0851F0aeA9D09D6c547fEC8E97be413,daily scan
+2026-12-11,early watch,BEc,base,203.2,Tokenised equities,1.01,25.91,0.5,-0.25,50.18,goplus,https://dexscreener.com/base/0xDe2BfE5409aD9e825cdB3562A06EDaFb9d753DFc,daily scan
+2026-12-11,early watch,CRCLc,base,209.6,Tokenised equities,1.14,32.1,0.49,-0.51,45.57,goplus,https://dexscreener.com/base/0x294666AD6a415E8C33Af801225c04079BB4f1133,daily scan
 2026-12-11,early watch,FOLD,solana,375.9,Unclassified,27.3,26.13,0.61,20.57,9.63,rugcheck,https://dexscreener.com/solana/7X13sNKSTbmhTwDGcSBHJhVNWwRkFf3J1rEqVrzvZh2y,evening scan
+2026-12-11,early watch,FUNNY,solana,431.1,Classic memes,2.93,19.85,0.38,-13.97,9.79,rugcheck,https://dexscreener.com/solana/DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc,daily scan
+2026-12-11,early watch,HOODc,base,327.2,Tokenised equities,1.06,20.66,0.77,-0.58,30.04,goplus,https://dexscreener.com/base/0x25B45fF27bd03dAfa0C0bf458762FFD0911fA9de,daily scan
 2026-12-11,early watch,KALOS,elysium,432.1,Launchpad / infra,55.42,49.96,0.54,26.91,1.06,nodata,https://dexscreener.com/elysium/0xa10f98cd796e9044e02fc0559569b2f0e349486a95dba954f262b820eee7b92a,evening scan
+2026-12-11,early watch,KNTQ,base,498.9,Utilities,1.01,44.91,1.47,-2.1,36.17,goplus,https://dexscreener.com/base/0x2aCFe5952EA0E78c73Ea7Ca5d709C3C1C13AB661,daily scan
 2026-12-11,early watch,LAURA,solana,371.4,KOL / personality,96.22,65.61,2.14,11.85,5.07,rugcheck,https://dexscreener.com/solana/8XaK2NrSqHPvKPEAGb8emmzZn9iRQ2QPcxDcqT8picfW,evening scan
+2026-12-11,early watch,ORCLc,base,300.6,Tokenised equities,1.07,26.6,0.59,-0.67,50.03,goplus,https://dexscreener.com/base/0x62B5452E80E50B047dcF6dd3Fb6a1D266C678eB5,daily scan
+2026-12-11,early watch,PLTRc,base,480.5,Tokenised equities,1.07,10.05,0.81,-0.4,50.32,goplus,https://dexscreener.com/base/0xA0473ceD0cd1bfB857e3E04B5FA4b6aF18C5e44d,daily scan
+2026-12-11,early watch,Poppy,solana,429.2,Unclassified,33.73,30.04,0.63,10.5,3.76,rugcheck,https://dexscreener.com/solana/GR2Fb1RPzX6xqwFEx1TF3hNAuckDhxvG21Vqf2yNz5JL,daily scan
 2026-12-11,early watch,Punch,solana,438.5,Dog & animal memes,1.9,58.64,1.07,-10.49,308.47,rugcheck,https://dexscreener.com/solana/A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq,evening scan
+2026-12-11,early watch,TTWOc,base,396.8,Tokenised equities,1.05,14.45,1.14,-0.34,50.32,goplus,https://dexscreener.com/base/0x18907cAE5a9c7b45F85c5d2e1F7508C27c134f83,daily scan
+2026-12-11,early watch,团结,bsc,385.6,Unclassified,,,2.35,133.0,1.94,goplus,https://dexscreener.com/bsc/0x367E89c2bEa0396FFAbf4c93dc91fF3B9Ab3e997,daily scan
 2026-12-11,early watch,牛逼,bsc,404.6,Dog & animal memes,1.33,88.41,1.03,-2.48,31.71,goplus,https://dexscreener.com/bsc/0xae1031AB8dDec5930184cc747e5261dEbD756c4A,evening scan
+2026-12-11,breakouts,AU79,solana,2044.2,Classic memes,7.63,11.39,0.77,16.65,507.57,rugcheck,https://dexscreener.com/solana/CqmwcyB7fGor8z7As56yXBQzWjy7MnACtmj6wuLHgV5H,daily scan
 2026-12-11,breakouts,CLAUDIA,ethereum,2683.9,Unclassified,4324.65,26.82,0.12,57.79,2.55,goplus,https://dexscreener.com/ethereum/0x51fda61d2b7e6510a1e0a1aedd3262117accb692c3214db0695ea920b0095ec0,evening scan
+2026-12-11,breakouts,Punch,solana,5522.5,Dog & animal memes,,,3.84,1108.0,309.03,rugcheck,https://dexscreener.com/solana/A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq,daily scan
