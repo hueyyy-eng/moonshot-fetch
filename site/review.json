@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-17 01:27 SGT",
+ "generated": "2026-12-17 10:29 SGT",
  "first_day": "2026-09-19",
- "last_day": "2026-12-16-pm",
- "tokens": 2664,
+ "last_day": "2026-12-17",
+ "tokens": 2673,
  "split": "2026-11-03",
  "lists": [
   {
@@ -13,30 +13,30 @@
    "hit5": 9,
    "hit10": 4,
    "still2": 4,
-   "down50": 66.2,
+   "down50": 64.9,
    "spikes_left_out": 1,
    "exits": {
-    "hold": -54.9,
-    "owner": -31.1,
-    "owner_stop": -20.2,
-    "recommended": -8.1
+    "hold": -51.3,
+    "owner": -28.7,
+    "owner_stop": -18.1,
+    "recommended": -6.0
    }
   },
   {
    "l": "P",
    "name": "◆ Pullback",
    "n": 100,
-   "hit2": 18.0,
+   "hit2": 19.0,
    "hit5": 7,
    "hit10": 3,
-   "still2": 3,
+   "still2": 4,
    "down50": 84.0,
    "spikes_left_out": 1,
    "exits": {
-    "hold": -73.9,
-    "owner": -44.0,
-    "owner_stop": -29.4,
-    "recommended": -19.7
+    "hold": -71.6,
+    "owner": -42.4,
+    "owner_stop": -28.1,
+    "recommended": -18.6
    }
   },
   {
@@ -50,10 +50,10 @@
    "down50": 82.0,
    "spikes_left_out": 2,
    "exits": {
-    "hold": -75.6,
-    "owner": -29.4,
-    "owner_stop": -25.5,
-    "recommended": -13.3
+    "hold": -74.0,
+    "owner": -28.5,
+    "owner_stop": -24.4,
+    "recommended": -13.0
    }
   },
   {
@@ -63,14 +63,14 @@
    "hit2": 29.6,
    "hit5": 23,
    "hit10": 21,
-   "still2": 1,
-   "down50": 91.2,
+   "still2": 3,
+   "down50": 91.8,
    "spikes_left_out": 18,
    "exits": {
     "hold": -86.1,
-    "owner": -54.7,
-    "owner_stop": -39.7,
-    "recommended": -39.0
+    "owner": -54.9,
+    "owner_stop": -40.2,
+    "recommended": -39.5
    }
   },
   {
@@ -98,13 +98,13 @@
    "hit5": 7,
    "hit10": 3,
    "still2": 8,
-   "down50": 72.2,
+   "down50": 71.8,
    "spikes_left_out": 0,
    "exits": {
-    "hold": -54.1,
-    "owner": -41.6,
-    "owner_stop": -32.4,
-    "recommended": -31.6
+    "hold": -51.6,
+    "owner": -40.3,
+    "owner_stop": -32.2,
+    "recommended": -31.4
    }
   },
   {
@@ -115,13 +115,13 @@
    "hit5": 3,
    "hit10": 3,
    "still2": 1,
-   "down50": 74.3,
+   "down50": 75.2,
    "spikes_left_out": 2,
    "exits": {
     "hold": -69.4,
-    "owner": -53.5,
-    "owner_stop": -45.0,
-    "recommended": -39.1
+    "owner": -53.7,
+    "owner_stop": -45.5,
+    "recommended": -39.6
    }
   },
   {
@@ -131,14 +131,14 @@
    "hit2": 19.4,
    "hit5": 62,
    "hit10": 43,
-   "still2": 10,
-   "down50": 79.1,
+   "still2": 8,
+   "down50": 78.7,
    "spikes_left_out": 27,
    "exits": {
-    "hold": -71.6,
-    "owner": -41.6,
-    "owner_stop": -39.0,
-    "recommended": -35.8
+    "hold": -74.2,
+    "owner": -42.7,
+    "owner_stop": -40.3,
+    "recommended": -37.0
    }
   }
  ],
@@ -178,13 +178,13 @@
    "l": "P",
    "name": "◆ Pullback",
    "x2": {
-    "n": 17,
+    "n": 18,
     "days_med": 3.0,
     "within1": 0,
     "d1_3": 10,
-    "d3_7": 3,
+    "d3_7": 4,
     "over7": 4,
-    "age_med": 8.46
+    "age_med": 9.3
    },
    "x5": {
     "n": 6,
@@ -394,23 +394,23 @@
  ],
  "winners": {
   "fast": {
-   "n": 246,
-   "age": 0.66,
-   "mcap_k": 1178.3,
-   "turn": 12.65,
-   "buyers": 0.72,
-   "c6": 57.76,
+   "n": 247,
+   "age": 0.65,
+   "mcap_k": 1182.4,
+   "turn": 12.7,
+   "buyers": 0.71,
+   "c6": 57.14,
    "below_high": 17.94,
    "holders": 1479,
-   "has_social": 32.9,
+   "has_social": 32.8,
    "chains": [
     [
      "solana",
-     36.2
+     36.4
     ],
     [
      "bsc",
-     35.4
+     35.2
     ],
     [
      "robinhood",
@@ -452,15 +452,15 @@
    ]
   },
   "never": {
-   "n": 2338,
+   "n": 2346,
    "age": 0.6,
-   "mcap_k": 1941.6,
-   "turn": 7.7,
+   "mcap_k": 1952.5,
+   "turn": 7.6,
    "buyers": 0.53,
-   "c6": 6.27,
+   "c6": 6.23,
    "below_high": 20.71,
-   "holders": 1387.5,
-   "has_social": 38.7,
+   "holders": 1387,
+   "has_social": 38.6,
    "chains": [
     [
      "robinhood",
@@ -489,13 +489,13 @@
      "n": 578,
      "hit2": 4.5,
      "hit5": 1.6,
-     "down50": 41.2
+     "down50": 40.3
     },
     "second": {
-     "n": 544,
+     "n": 548,
      "hit2": 3.5,
      "hit5": 1.3,
-     "down50": 13.4
+     "down50": 13.1
     }
    },
    {
@@ -504,13 +504,13 @@
      "n": 538,
      "hit2": 15.1,
      "hit5": 5.9,
-     "down50": 70.6
+     "down50": 70.1
     },
     "second": {
-     "n": 406,
-     "hit2": 18.2,
+     "n": 408,
+     "hit2": 18.4,
      "hit5": 7.1,
-     "down50": 66.5
+     "down50": 65.7
     }
    },
    {
@@ -519,13 +519,13 @@
      "n": 222,
      "hit2": 18.9,
      "hit5": 7.2,
-     "down50": 84.2
+     "down50": 83.8
     },
     "second": {
-     "n": 190,
-     "hit2": 17.4,
-     "hit5": 6.8,
-     "down50": 77.4
+     "n": 193,
+     "hit2": 17.1,
+     "hit5": 6.7,
+     "down50": 77.2
     }
    },
    {
@@ -540,18 +540,18 @@
      "n": 77,
      "hit2": 26.0,
      "hit5": 15.6,
-     "down50": 68.8
+     "down50": 70.1
     }
    }
   ],
   "top20": {
-   "n": 243,
-   "hit2": 21.0,
-   "hit5": 9.9,
-   "down50": 75.7
+   "n": 245,
+   "hit2": 20.8,
+   "hit5": 9.8,
+   "down50": 75.5
   },
   "bottom20": {
-   "n": 243,
+   "n": 245,
    "hit2": 0.4,
    "hit5": 0.0,
    "down50": 3.3
@@ -562,16 +562,16 @@
     "label": "buyer share 70-90%",
     "points": 25,
     "with": {
-     "n": 343,
-     "hit2": 18.4,
+     "n": 345,
+     "hit2": 18.3,
      "hit5": 7.0,
-     "down50": 60.3
+     "down50": 59.7
     },
     "without": {
-     "n": 2321,
+     "n": 2328,
      "hit2": 11.3,
      "hit5": 4.4,
-     "down50": 52.3
+     "down50": 51.8
     }
    },
    {
@@ -579,16 +579,16 @@
     "label": "1-7 days old",
     "points": 20,
     "with": {
-     "n": 381,
-     "hit2": 22.0,
-     "hit5": 8.7,
-     "down50": 74.0
+     "n": 383,
+     "hit2": 21.9,
+     "hit5": 8.6,
+     "down50": 73.4
     },
     "without": {
-     "n": 2283,
+     "n": 2290,
      "hit2": 10.6,
      "hit5": 4.1,
-     "down50": 49.8
+     "down50": 49.3
     }
    },
    {
@@ -602,10 +602,10 @@
      "down50": 59.8
     },
     "without": {
-     "n": 2480,
+     "n": 2489,
      "hit2": 11.0,
      "hit5": 4.2,
-     "down50": 52.8
+     "down50": 52.3
     }
    },
    {
@@ -613,16 +613,16 @@
     "label": "Solana, BSC or Ethereum",
     "points": 15,
     "with": {
-     "n": 1386,
-     "hit2": 17.5,
+     "n": 1390,
+     "hit2": 17.6,
      "hit5": 7.6,
-     "down50": 69.6
+     "down50": 69.4
     },
     "without": {
-     "n": 1278,
+     "n": 1283,
      "hit2": 6.5,
      "hit5": 1.7,
-     "down50": 35.6
+     "down50": 34.8
     }
    },
    {
@@ -630,16 +630,16 @@
     "label": "market cap $1-2m",
     "points": 10,
     "with": {
-     "n": 605,
-     "hit2": 20.2,
+     "n": 607,
+     "hit2": 20.1,
      "hit5": 8.1,
-     "down50": 68.8
+     "down50": 68.5
     },
     "without": {
-     "n": 2059,
+     "n": 2066,
      "hit2": 9.9,
      "hit5": 3.8,
-     "down50": 48.8
+     "down50": 48.2
     }
    },
    {
@@ -647,16 +647,16 @@
     "label": "trading 10x+ its liquidity",
     "points": 10,
     "with": {
-     "n": 1204,
-     "hit2": 15.0,
+     "n": 1205,
+     "hit2": 15.1,
      "hit5": 5.8,
-     "down50": 74.2
+     "down50": 74.3
     },
     "without": {
-     "n": 1460,
+     "n": 1468,
      "hit2": 9.9,
      "hit5": 3.9,
-     "down50": 36.1
+     "down50": 35.1
     }
    },
    {
@@ -664,16 +664,16 @@
     "label": "has an X or site",
     "points": 5,
     "with": {
-     "n": 1045,
+     "n": 1047,
      "hit2": 13.5,
      "hit5": 3.4,
-     "down50": 80.6
+     "down50": 80.1
     },
     "without": {
-     "n": 1619,
+     "n": 1626,
      "hit2": 11.4,
      "hit5": 5.6,
-     "down50": 35.7
+     "down50": 35.2
     }
    }
   ]
@@ -698,10 +698,10 @@
    "down50": 95.5
   },
   "all_ran": {
-   "n": 1464,
+   "n": 1468,
    "hit2": 16.6,
    "hit5": 6.9,
-   "down50": 77.7
+   "down50": 77.6
   },
   "big": [
    [
@@ -742,7 +742,7 @@
    "n": 48,
    "hit2": 20.8,
    "hit5": 2.1,
-   "down50": 64.6
+   "down50": 66.7
   },
   "examples": [
    [
@@ -783,8 +783,8 @@
   "bars": [
    {
     "bar": "No extra bar",
-    "kept": 732,
-    "of": 732,
+    "kept": 735,
+    "of": 735,
     "winners_kept": 43,
     "winners": 43,
     "hit2_kept": 5.9,
@@ -793,16 +793,16 @@
    {
     "bar": "Buyer share 70%+",
     "kept": 68,
-    "of": 732,
+    "of": 735,
     "winners_kept": 4,
     "winners": 43,
     "hit2_kept": 5.9,
-    "hit2_dropped": 5.9
+    "hit2_dropped": 5.8
    },
    {
     "bar": "At least 2 days old",
     "kept": 153,
-    "of": 732,
+    "of": 735,
     "winners_kept": 19,
     "winners": 43,
     "hit2_kept": 12.4,
@@ -810,8 +810,8 @@
    },
    {
     "bar": "Trading 3×+ its liquidity",
-    "kept": 537,
-    "of": 732,
+    "kept": 538,
+    "of": 735,
     "winners_kept": 34,
     "winners": 43,
     "hit2_kept": 6.3,
@@ -820,11 +820,11 @@
    {
     "bar": "Score 30+",
     "kept": 91,
-    "of": 732,
+    "of": 735,
     "winners_kept": 15,
     "winners": 43,
     "hit2_kept": 16.5,
-    "hit2_dropped": 4.4
+    "hit2_dropped": 4.3
    }
   ],
   "on_lists": 37
@@ -834,13 +834,13 @@
    "n": 188,
    "hit2": 1.6,
    "hit5": 1.6,
-   "down50": 6.4
+   "down50": 5.9
   },
   "rest": {
-   "n": 2476,
+   "n": 2485,
    "hit2": 13.0,
    "hit5": 5.0,
-   "down50": 56.9
+   "down50": 56.3
   },
   "calm_doubled": [
    [
@@ -863,44 +863,44 @@
  "tiers": {
   "quick": [
    {
-    "n": 1614,
-    "hit2": 22.8,
-    "hit5": 270,
-    "hit10": 237,
-    "down50": 94.7,
-    "zero": 90.8,
+    "n": 1629,
+    "hit2": 22.9,
+    "hit5": 275,
+    "hit10": 242,
+    "down50": 94.3,
+    "zero": 90.6,
     "tier": "Micro $50–100k",
     "hours_to_2x": 2.0,
-    "pool10k": 1614
+    "pool10k": 1629
    },
    {
-    "n": 847,
+    "n": 851,
     "hit2": 24.3,
-    "hit5": 136,
-    "hit10": 116,
-    "down50": 92.3,
-    "zero": 87.2,
+    "hit5": 137,
+    "hit10": 117,
+    "down50": 92.9,
+    "zero": 87.8,
     "tier": "Micro $100–200k",
     "hours_to_2x": 4.0,
-    "pool10k": 847
+    "pool10k": 851
    },
    {
-    "n": 297,
-    "hit2": 23.2,
+    "n": 302,
+    "hit2": 22.8,
     "hit5": 45,
     "hit10": 36,
-    "down50": 93.6,
-    "zero": 84.8,
+    "down50": 92.7,
+    "zero": 83.4,
     "tier": "Early $200–350k",
     "hours_to_2x": 4.0,
-    "pool10k": 297
+    "pool10k": 302
    },
    {
     "n": 203,
     "hit2": 19.7,
     "hit5": 24,
     "hit10": 18,
-    "down50": 90.1,
+    "down50": 91.6,
     "zero": 84.2,
     "tier": "Early $350–500k",
     "hours_to_2x": 10.0,
@@ -909,20 +909,20 @@
   ],
   "daily": [
    {
-    "n": 473,
-    "hit2": 9.3,
+    "n": 477,
+    "hit2": 9.4,
     "hit5": 21,
     "hit10": 13,
-    "down50": 51.0,
-    "zero": 36.6,
+    "down50": 50.3,
+    "zero": 36.1,
     "tier": "Early $200–350k"
    },
    {
-    "n": 243,
-    "hit2": 13.2,
+    "n": 246,
+    "hit2": 13.4,
     "hit5": 10,
     "hit10": 2,
-    "down50": 54.3,
+    "down50": 53.3,
     "zero": 35.0,
     "tier": "Early $350–500k"
    }
@@ -930,58 +930,58 @@
   "since": "2026-11-11"
  },
  "breakouts": {
-  "n": 101,
-  "hit2": 23.8,
+  "n": 102,
+  "hit2": 23.5,
   "hit5": 8,
   "hit10": 7,
-  "down50": 62.4,
-  "zero": 50.5
+  "down50": 63.7,
+  "zero": 50.0
  },
  "second_look": {
   "tagged": {
-   "n": 96,
-   "hit2": 29.2,
+   "n": 97,
+   "hit2": 28.9,
    "hit5": 13,
    "hit10": 7,
-   "down50": 68.8,
-   "zero": 65.6
+   "down50": 69.1,
+   "zero": 66.0
   },
   "all_twice": {
-   "n": 485,
-   "hit2": 13.2,
+   "n": 496,
+   "hit2": 12.9,
    "hit5": 30,
    "hit10": 16,
-   "down50": 56.5,
-   "zero": 49.1
+   "down50": 55.8,
+   "zero": 48.6
   },
   "flat": {
-   "n": 208,
-   "hit2": 5.3,
+   "n": 214,
+   "hit2": 5.1,
    "hit5": 5,
    "hit10": 2,
-   "down50": 28.8,
-   "zero": 22.6
+   "down50": 28.0,
+   "zero": 22.4
   }
  },
  "wider": {
   "wider_only": {
-   "n": 37,
-   "hit2": 8.1,
+   "n": 39,
+   "hit2": 7.7,
    "hit5": 1,
    "hit10": 1,
-   "down50": 70.3,
-   "zero": 64.9
+   "down50": 66.7,
+   "zero": 61.5
   },
   "rest": {
-   "n": 1772,
-   "hit2": 11.8,
+   "n": 1787,
+   "hit2": 11.9,
    "hit5": 82,
    "hit10": 49,
-   "down50": 46.7,
-   "zero": 36.1
+   "down50": 46.5,
+   "zero": 35.9
   },
-  "scans": 66,
-  "per_scan": 1.2
+  "scans": 67,
+  "per_scan": 1.3
  },
  "history": [
   {
