@@ -6,6 +6,7 @@ An unverified contract on the explorer tier stays "nodata" — never a false pas
 from __future__ import annotations
 
 import os
+import time
 import re
 from typing import Any, Optional
 
@@ -85,8 +86,19 @@ def rugcheck(http: Http, row: dict) -> bool:
 
 
 # ---------------------------------------------------------------- EVM
+GP_STATS = {"limited": 0, "second_try": 0, "recovered": 0}
+GP_LIMIT_WAIT_S = 15
+
+
 def goplus(http: Http, row: dict, cid: str) -> bool:
+    # GoPlus answers "too many requests" with HTTP 200 and its own error code (not 1) and no result, so the normal
+    # HTTP retry never fires. On such an answer wait and ask once more (owner, 21 Dec 2026: on busy days only half
+    # of the BSC/Base tokens got rug data).
     j = http.get(f"{GOPLUS}/token_security/{cid}", params={"contract_addresses": row["ta"]}, retries=1)
+    if j and j.get("code") not in (1, None) and not j.get("result") and not http.out_of_time():
+        GP_STATS["limited"] += 1
+        time.sleep(GP_LIMIT_WAIT_S)
+        j = http.get(f"{GOPLUS}/token_security/{cid}", params={"contract_addresses": row["ta"]}, retries=1)
     res = ((j or {}).get("result") or {})
     d = res.get(row["ta"].lower()) or (next(iter(res.values())) if res else None)
     row["sec"] = "goplus"
@@ -264,6 +276,20 @@ def run(http: Http, st: Status, tokens: list[dict]) -> None:
             else:
                 err_gp += 1
             log.warning("safety %s/%s: %s", c, t["sym"], str(e)[:100])
+    # second pass: EVM tokens GoPlus gave nothing for, asked once more at the end (its limit has cooled down by then)
+    for t in tokens:
+        c = t["c"]
+        if c in GOPLUS_IDS and c != "robinhood" and t.get("sec") == "goplus" \
+                and not any(k in t for k in ("stx", "sstx", "hld", "t10", "mint", "tb")):
+            if http.out_of_time():
+                break
+            GP_STATS["second_try"] += 1
+            try:
+                if goplus(http, t, GOPLUS_IDS[c]):
+                    n_gp += 1
+                    GP_STATS["recovered"] += 1
+            except Exception as e:  # noqa: BLE001
+                log.warning("goplus second try %s: %s", t["sym"], str(e)[:80])
     if skipped:
         log.warning("safety: time limit reached — %d tokens left unchecked (%.0f min)", skipped, http.elapsed_min())
     sol = sum(1 for t in tokens if t["c"] == "solana")
@@ -275,9 +301,9 @@ def run(http: Http, st: Status, tokens: list[dict]) -> None:
         st.partial("rugcheck", f"{n_rc}/{sol} answered", solana=sol, ok=n_rc, errors=err_rc)
     evm_non_rh = sum(1 for t in tokens if t["c"] in GOPLUS_IDS and t["c"] != "robinhood")
     if evm_non_rh == 0 or n_gp >= evm_non_rh * 0.5:
-        st.ok("goplus", evm=evm, with_fields=n_gp, honeypot_sims=n_hp, errors=err_gp)
+        st.ok("goplus", evm=evm, with_fields=n_gp, honeypot_sims=n_hp, errors=err_gp, **GP_STATS)
     else:
-        st.partial("goplus", f"{n_gp}/{evm_non_rh} non-Robinhood EVM tokens returned fields", evm=evm, with_fields=n_gp, honeypot_sims=n_hp, errors=err_gp)
+        st.partial("goplus", f"{n_gp}/{evm_non_rh} non-Robinhood EVM tokens returned fields", evm=evm, with_fields=n_gp, honeypot_sims=n_hp, errors=err_gp, **GP_STATS)
     if key_rejected:
         st.fail("blockscout", "key rejected (401/403) — rotate BLOCKSCOUT_API_KEY", robinhood_m=rh)
     elif rh == 0:
