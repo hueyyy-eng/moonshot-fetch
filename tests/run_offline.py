@@ -149,6 +149,38 @@ _w, _r, _s = _plan(_dt(2026, 11, 13, 9, 0, tzinfo=_SGT)); assert (_s.hour, _r) =
 _w, _r, _s = _plan(_dt(2026, 11, 13, 21, 35, tzinfo=_SGT)); assert _r and _s.hour == 7 and _w <= 330 * 60, "overnight: relay"
 _w, _r, _s = _plan(_dt(2026, 11, 14, 3, 5, tzinfo=_SGT)); assert not _r and (_s.hour, _s.minute) == (7, 23) and _w == 258 * 60
 assert "quick check — BSC" in _q.message(dict(sym="T", pa="abc", c="bsc", _score=70, _sparts=[]), "I"), "BSC alerts say BSC"
+# 21 Dec 2026: list watch - 2-hourly price series for the page's Shortlist + Igniting tokens
+import tempfile as _tf, os as _os, json as _json
+from datetime import datetime as _dt2, timedelta as _td2
+_lwroot = _tf.mkdtemp(); _os.makedirs(_os.path.join(_lwroot, "site"))
+_json.dump({"shortlist": [{"sym": "AA", "c": "solana", "pa": "P1", "mc": 900, "score": 55}],
+            "igniting": [{"sym": "BB", "c": "bsc", "pa": "0xB", "mc": 700, "score": 60},
+                         {"sym": "AA", "c": "solana", "pa": "P1", "mc": 900, "score": 55}]},
+           open(_os.path.join(_lwroot, "site", "summary.json"), "w"))
+class _LwH:
+    def __init__(self, px): self.px = px
+    def out_of_time(self): return False
+    def get(self, url, retries=2, **kw):
+        pa = url.rsplit("/", 1)[-1].split(",")[0]
+        return {"pairs": [{"pairAddress": pa, "priceUsd": str(self.px)}]} if self.px else {"pairs": []}
+_cwd = _os.getcwd(); _os.chdir(_lwroot)
+try:
+    _now = _dt2(2026, 12, 21, 9, 23, tzinfo=_SGT)
+    r1_ = _q.update_list_watch(_LwH(0), _lwroot, _now)                      # first sight: no price yet
+    r2_ = _q.update_list_watch(_LwH(2.0), _lwroot, _now + _td2(hours=2))    # baseline set at the first live price
+    r3_ = _q.update_list_watch(_LwH(5.0), _lwroot, _now + _td2(hours=4))
+    rows_ = _json.load(open(_q.LWATCH))
+    assert r1_["added"] == 2 and r2_["added"] == 0, (r1_, r2_)              # AA counted once, not twice
+    aa = next(r for r in rows_ if r["sym"] == "AA")
+    assert aa["l"] == "S" and aa["px"] == 2.0 and len(aa["series"]) == 3, aa  # S wins for a token on both lists
+    assert [p for _, p in aa["series"]] == [0.0, 2.0, 5.0]
+    old = dict(aa, pa="POLD", sym="OLD", t0=(_now - _td2(days=9)).isoformat(timespec="minutes"), series=[])
+    _json.dump(rows_ + [old], open(_q.LWATCH, "w"))
+    _q.update_list_watch(_LwH(9.0), _lwroot, _now + _td2(hours=6))
+    rows_ = _json.load(open(_q.LWATCH))
+    assert not next(r for r in rows_ if r["sym"] == "OLD")["series"], "after 7 days a token is no longer re-priced"
+finally:
+    _os.chdir(_cwd)
 # 11 Nov 2026: Early watch, Breakouts, Second look, band rules, wider search
 from build_block import is_early, is_brk, second_look, mainband, is_ign, is_pull
 ew = dict(good, band="e", mc=350, liq=60, lp=17, age=2); evaluate(ew)

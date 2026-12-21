@@ -16,6 +16,12 @@ Watch log (owner, 11 Nov 2026 — an experiment, judged at the 22 Nov and 6 Dec 
 at $50k-$200k ("micro", pool $10k+) or $200k-$500k ("early") is written down silently with its price, then re-priced
 at every check. No list, no alert. Kept in .alerts/watch.json (cache) and copied to site/micro-watch.json by the
 daily scan, which the Review tab reads.
+
+List watch (owner, 21 Dec 2026 — a measurement, decided after ~2 weeks): every token on the published page's
+Shortlist or Igniting list is followed with a 2-hourly PRICE SERIES for its first 7 days, so exit rules can be
+tested at 2-hour speed instead of twice a day. The baseline price is the first price this check sees (the earliest
+a reader of the page could realistically act). Silent: no list, no alert, nothing on the page. Kept in
+.alerts/listwatch.json (cache) and copied to site/list-watch.json by the daily scan.
 """
 from __future__ import annotations
 
@@ -38,6 +44,12 @@ WATCH_CHAINS = ["solana"]           # micro + early watch log: Solana only
 WATCH = os.path.join(".alerts", "watch.json")
 WATCH_KEEP_DAYS = 45
 WATCH_NEW_MAX = {"x": 30, "e": 15}  # new tokens written down per check, by band, most traded first
+LWATCH = os.path.join(".alerts", "listwatch.json")
+LW_LISTS = (("shortlist", "S"), ("igniting", "I"))
+LW_TRACK_DAYS = 7                   # price series recorded this long after a token is first seen
+LW_KEEP_DAYS = 30                   # rows kept this long for the analysis
+LW_NEW_MAX = 25                     # new tokens taken on per check
+LW_SERIES_MAX = 130                 # points per token (7 days x ~8 checks fits easily)
 SCORE_MIN = 60
 QUIET_FROM, QUIET_TO = 23, 7        # SGT hours: no alerts from 11pm to 7am
 REMEMBER_DAYS = 3
@@ -168,6 +180,71 @@ def update_watch(http, repo_root: str, found: list, now) -> dict:
     return {"rows": len(rows), "added_micro": added["x"], "added_early": added["e"], "repriced": n_ok, "gone": n_gone}
 
 
+def load_list_watch(repo_root: str) -> list:
+    for path in (LWATCH, os.path.join(repo_root, "site", "list-watch.json")):
+        try:
+            rows = json.load(open(path, encoding="utf-8"))
+            if isinstance(rows, list):
+                return rows
+        except (OSError, ValueError):
+            continue
+    return []
+
+
+def update_list_watch(http, repo_root: str, now) -> dict:
+    """Follow the published page's Shortlist + Igniting tokens with a 2-hourly price series (first 7 days)."""
+    try:
+        summ = json.load(open(os.path.join(repo_root, "site", "summary.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        summ = {}
+    rows = load_list_watch(repo_root)
+    cutoff = (now - timedelta(days=LW_KEEP_DAYS)).isoformat()
+    rows = [r for r in rows if r.get("t0", "") >= cutoff]
+    have = {(r["c"], r["pa"].lower()) for r in rows}
+    stamp = now.isoformat(timespec="minutes")
+    added = 0
+    for key, code in LW_LISTS:
+        for t in summ.get(key) or []:
+            if added >= LW_NEW_MAX:
+                break
+            c, pa = t.get("c"), (t.get("pa") or "")
+            if not c or not pa or (c, pa.lower()) in have:
+                continue
+            rows.append({"t0": stamp, "c": c, "pa": pa, "sym": t.get("sym"), "l": code, "mc": t.get("mc"),
+                         "score": t.get("score"), "px": None, "series": []})
+            have.add((c, pa.lower()))
+            added += 1
+    live_cut = (now - timedelta(days=LW_TRACK_DAYS)).isoformat()
+    by_chain: dict[str, list] = {}
+    for r in rows:
+        if r.get("t0", "") >= live_cut and len(r.get("series") or []) < LW_SERIES_MAX:
+            by_chain.setdefault(r["c"], []).append(r)
+    n_pt = 0
+    for chain, rs in by_chain.items():
+        for i in range(0, len(rs), 30):
+            batch = rs[i:i + 30]
+            if http.out_of_time():
+                break
+            try:
+                j = http.get(f"{discover.DS_API}/latest/dex/pairs/{chain}/{','.join(r['pa'] for r in batch)}", retries=2)
+            except Exception:  # noqa: BLE001 - a failed batch just misses one point
+                continue
+            seen = {}
+            for p in (j or {}).get("pairs") or []:
+                if p.get("priceUsd") not in (None, ""):
+                    seen[p["pairAddress"].lower()] = float(p["priceUsd"])
+            for r in batch:
+                px = seen.get(r["pa"].lower(), 0.0)     # a pair DexScreener no longer knows counts as gone (0)
+                r.setdefault("series", []).append([stamp, px])
+                n_pt += 1
+                if r.get("px") is None and px > 0:
+                    r["px"] = px                        # baseline: the first live price after the page listed it
+    os.makedirs(os.path.dirname(LWATCH), exist_ok=True)
+    with open(LWATCH, "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
+    return {"rows": len(rows), "added": added, "points": n_pt}
+
+
 def main(repo_root: str, force: bool = False) -> int:
     now = now_utc().astimezone(SGT)
     if quiet(now) and not force:
@@ -202,13 +279,17 @@ def main(repo_root: str, force: bool = False) -> int:
         wl = update_watch(http, repo_root, found, now)
     except Exception as e:  # noqa: BLE001 - the watch log must never stop the alerts
         wl = {"error": str(e)[:120]}
+    try:
+        lw = update_list_watch(http, repo_root, now)
+    except Exception as e:  # noqa: BLE001
+        lw = {"error": str(e)[:120]}
     on_lists = sum(1 for t in tokens if which_list(t))
     names = ", ".join("%s %s" % (t["sym"], t["_score"]) for t, _ in picks[:5]) or "none"
     srcs = ", ".join("%s=%s" % (k_, v.get("state")) for k_, v in st.as_dict()["sources"].items())
     per = ", ".join("%s %d" % (CHAIN_NAME[c], sum(t["c"] == c for t in tokens)) for c in CHAINS)
     print(f"quick check {now:%Y-%m-%d %H:%M} SGT: {len(tokens)} tokens ({per}), {on_lists} would be on a fast list, "
           f"{len(picks)} new with score {SCORE_MIN}+, {n_sent} alert(s) sent ({names}); "
-          f"{http.elapsed_min():.1f} min; sources: {srcs}; watch log: {wl}")
+          f"{http.elapsed_min():.1f} min; sources: {srcs}; watch log: {wl}; list watch: {lw}")
     return 0
 
 

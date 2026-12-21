@@ -128,6 +128,7 @@ jobs:
       - name: Commit the built page
         run: |
           if [ -f .alerts/watch.json ]; then cp .alerts/watch.json site/micro-watch.json; fi
+          if [ -f .alerts/listwatch.json ]; then cp .alerts/listwatch.json site/list-watch.json; fi
           cp out/page_new.html site/page.html
           cp out/summary.json site/summary.json
           cp out/track-record.csv site/track-record.csv

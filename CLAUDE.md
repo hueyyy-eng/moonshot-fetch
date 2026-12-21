@@ -54,6 +54,11 @@ If a change would break one of them, stop and ask first.
   them at every check. **No list, no Telegram alert.** Log: `.alerts/watch.json` (cache), copied by the daily scan to
   `site/micro-watch.json` (bot-written) and shown in the Review tab by size tier. Judged at the **22 Nov and 6 Dec 2026**
   reviews before it may feed any list or alert.
+- **List watch (silent measurement, 21 Dec 2026):** the quick check also follows every token on the published page's
+  Shortlist and Igniting lists with a 2-hourly price series for its first 7 days (`update_list_watch` in
+  `fetch/quick.py`; baseline = the first price the check sees). No list, no alert, no page change. Log:
+  `.alerts/listwatch.json` (cache), copied to `site/list-watch.json` by the daily scan. Purpose: after ~2 weeks,
+  re-test the exit rules at 2-hour speed (the 21 Dec review found no profitable exit at twice-a-day speed).
 
 ## Google Drive copy
 
@@ -209,4 +214,4 @@ Recorded 18 Oct 2026. Not fixed yet — only change these when the owner asks.
   edited **only when the owner asks**. Never touch the data section between `/*DATA-START*/` and
   `/*DATA-END*/` (or `/*PATTERN-START*/` … `/*PATTERN-END*/`, `/*REVIEW-START*/` … `/*REVIEW-END*/`) — the bot replaces it every scan.
 - The other files in `site/` (CSVs, `summary.json`, `nar_auto.json`, `pattern-nar.json`, `review.json`,
-  `review-history.json`, `micro-watch.json`) are written by the bot. Do not hand-edit them.
+  `review-history.json`, `micro-watch.json`, `list-watch.json`) are written by the bot. Do not hand-edit them.
