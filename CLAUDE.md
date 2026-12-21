@@ -12,6 +12,9 @@ If a change would break one of them, stop and ask first.
   code as environment variables (today: `BLOCKSCOUT_API_KEY`, read in `fetch/safety.py`,
   `GDRIVE_SERVICE_ACCOUNT_JSON` + `GDRIVE_FOLDER_ID`, read in `scan/upload_drive.py`, and
   `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`, read in `scan/telegram.py`).
+- **GoPlus retries (21 Dec 2026):** GoPlus answers "too many requests" with HTTP 200 and its own error code, so
+  `goplus()` in `fetch/safety.py` waits 15 s and asks once more; EVM tokens still without data get one second try at
+  the end of the safety stage. Counts (`limited`, `second_try`, `recovered`) are in `latest/status.json`.
 - If a new source needs a key, add it as an Actions secret and pass it in through `env:`
   in `.github/workflows/daily.yml`. Tell the owner the secret's name; never ask them to paste the value into chat.
 
@@ -37,6 +40,7 @@ If a change would break one of them, stop and ask first.
   30 min away) and presses the workflow's own "Run workflow" button with the built-in GitHub token (`actions: write`,
   no extra secret). Overnight one `relay` run only waits (a job may run 6 hours at most). The cron line stays as a
   backup that restarts a broken chain; concurrency group `quick-chain` keeps only the newest chain waiting.
+  The "Start the next quick check" step tries up to 4 times (21 Dec 2026: one failed press on 23 Nov broke the chain ~6 h).
   Solana and BSC, same code as the daily scan, then the dashboard's own rules from `scan/build_block.py`. Only the
   $500k–$2m band can be alerted.
 - It sends a Telegram message (`scan/telegram.py`) for each token that would be on **Igniting, Runners or Momentum**

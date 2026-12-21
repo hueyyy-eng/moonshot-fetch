@@ -84,4 +84,10 @@ jobs:
       - name: Start the next quick check
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run quick.yml --repo "$GITHUB_REPOSITORY" --ref main -f relay=${{ steps.plan.outputs.relay }}
+        # tried up to 4 times: one failed press on 23 Nov 2026 broke the chain for ~6 hours
+        run: |
+          for i in 1 2 3 4; do
+            gh workflow run quick.yml --repo "$GITHUB_REPOSITORY" --ref main -f relay=${{ steps.plan.outputs.relay }} && exit 0
+            echo "start failed (attempt $i), retrying in $((i * 30)) s"; sleep $((i * 30))
+          done
+          exit 1
