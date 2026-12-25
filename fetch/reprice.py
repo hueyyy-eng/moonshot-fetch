@@ -24,7 +24,7 @@ from .discover import DS_API, DS_TO_GT, GT
 MIN_POOL_USD = 1000.0      # a pool smaller than this cannot be sold into: the token counts as gone
 JUMP = 5.0                 # a price above 5x the last known one is checked with the second source
 IMPOSSIBLE = 50.0          # above 50x the last known price: never believed
-MAX_GT_CALLS = 70          # second-source calls per scan (30 pairs each); the rest waits for the next scan
+MAX_GT_CALLS = 45          # second-source calls per scan (30 pairs each, ~10 min at most); the rest waits for the next scan
 
 
 def _num(v):
