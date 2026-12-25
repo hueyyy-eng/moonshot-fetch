@@ -3210,14 +3210,14 @@ function score(t){
 const scoreTip=t=>"Score "+t._score+"/100.\n"+SCORE.map(x=>(t._sparts.indexOf(x[0])>=0?"+"+x[2]:" 0")+"  "+x[1]).join("\n")
   +"\nIn the back-test, tokens scoring 60+ doubled about 30% of the time; under 20, about 3–4%. A higher score is not a safer hold.";
 // Warning tags (owner, 25 Dec 2026): shown and measured only. No list, score, sort order or alert reads them.
-const WARN={holders:40, linked:20, past:3, tpw:6, perWallet:100};
+const WARN={holders:40, linked:20, past:3, perWallet:100};
 const perWallet=t=>{const n=(t.ub||0)+(t.us||0); return n&&t.v24 ? t.v24*1000/n : null;};
 function warnTags(t){
   const w=[], pw=perWallet(t);
   if((t.wt10||0)>=WARN.holders) w.push("holders");
   if((t.lnk||0)>=WARN.linked) w.push("linked");
   if((t.crn||0)>=WARN.past && t.crf===t.crn) w.push("past");
-  if((t.tpw||0)>=WARN.tpw || (pw!=null && pw<WARN.perWallet)) w.push("trading");
+  if(pw!=null && pw<WARN.perWallet) w.push("trading");
   return w;
 }
 const WARN_NAME={holders:"few big holders", linked:"linked wallets", past:"creator's past coins failed", trading:"unusual trading"};
@@ -3226,10 +3226,7 @@ function warnTip(k,t){
   if(k==="holders") return "The 10 biggest wallets hold "+t.wt10+"% of all coins (pools and burned coins not counted). If a few of them sell, the price can collapse."+end;
   if(k==="linked") return "RugCheck found a group of wallets that passed this coin between each other, linked to "+t.lnk+"% of all coins. They may belong to one person who can sell together. An estimate, not proof."+end;
   if(k==="past") return "The same creator launched "+t.crn+" other coins and every one is now worth under $10k."+end;
-  const why=[];
-  if((t.tpw||0)>=WARN.tpw) why.push(t.tpw+" trades per wallet in 24h ("+WARN.tpw+"+ can mean bots). In past scans these tokens did not do worse than others.");
-  if(pw!=null && pw<WARN.perWallet) why.push("Only $"+Math.round(pw)+" traded per wallet in 24h (under $"+WARN.perWallet+" can mean many small fake wallets). In past scans about 4% of these doubled, against 15% of other $500k–2m tokens.");
-  return why.join(" ")+end;
+  return "Only $"+Math.round(pw)+" traded per wallet in 24h (under $"+WARN.perWallet+" can mean many small fake wallets). In past scans about 4% of these doubled, against 15% of other $500k–2m tokens."+end;
 }
 function derive(t){
   const runOk = t.run!=null && t.run>0;                       // run===0 means the candle low was unusable
@@ -4192,10 +4189,10 @@ function renderReview(){
   if(WG){
     h+=`<h3>13. Warning tags — do tagged tokens really do worse?</h3>`;
     h+=tbl(["Every token, from the scan it was first seen","Tokens","Reached 2×","5× / 10×","Now down 50%+","Went to ~zero"],
-      [["holders","few big holders"],["linked","linked wallets"],["past","past coins failed"],["trades","6+ trades per wallet"],["small","under $100 per wallet"]].filter(([k])=>WG[k]).flatMap(([k,nm])=>[
+      [["holders","few big holders"],["linked","linked wallets"],["past","past coins failed"],["trading","unusual trading"]].filter(([k])=>WG[k]).flatMap(([k,nm])=>[
         rt("⚠ "+nm,WG[k].tagged).replace(P(WG[k].tagged.down50),P(WG[k].tagged.down50)+was(x=>x.warnings&&x.warnings[k],P)),
         rt("Checked, not flagged",WG[k].clean)]));
-    h+=`<p class="note">A tag is worth trusting only if its row does clearly worse than the row under it, on 30+ tokens. The last two pairs are the two halves of the "unusual trading" tag and use every scan since 19 Sep 2026; the other three have data only from 25 Dec 2026 on.</p>`;
+    h+=`<p class="note">A tag is worth trusting only if its row does clearly worse than the row under it, on 30+ tokens. "Unusual trading" (under $100 traded per wallet) uses every scan since 19 Sep 2026; the other three have data only from 25 Dec 2026 on.</p>`;
   }
   box.innerHTML=h;
 }
@@ -4372,7 +4369,7 @@ const TAGS=[
   ["few big holders","The 10 biggest wallets hold "+WARN.holders+"%+ of all coins, pools and burned coins not counted. Needs holder data, which some tokens do not have. Warning only (added 25 Dec 2026): no effect on lists or Score."],
   ["linked wallets","Solana only. RugCheck found one group of wallets that passed the coin between each other, linked to "+WARN.linked+"%+ of all coins. An estimate, not proof of one owner. Warning only."],
   ["creator's past coins failed","Solana only. The same creator launched "+WARN.past+" or more other coins and every one is now under $10k. Warning only."],
-  ["unusual trading",WARN.tpw+"+ trades per wallet, or under $"+WARN.perWallet+" traded per wallet, in 24h. Can mean bots making a coin look busy. Milder than 'wash?', which does block lists. Warning only."],
+  ["unusual trading","Under $"+WARN.perWallet+" traded per wallet in 24h. Can mean many small fake wallets making a coin look busy. Milder than 'wash?', which does block lists. Warning only."],
   ["tracks an asset","Price stayed within about 15% over 7 days while trading (stocks, wrapped coins, stable-like tokens). None of these doubled in the back-test, so they sit at the bottom of every list."],
   ["no X / site","No X account or website listed. A warning only since 8 Nov 2026: tokens that failed only this check did better than the Shortlist in the back-test."],
   ["second look","Under 7 days old, seen at the previous scan too, price up more than 10% since then and 55%+ buyers (added 11 Nov 2026). In the back-test 22% of these doubled, vs 9% of all tokens seen twice."],

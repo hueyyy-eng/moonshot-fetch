@@ -122,7 +122,7 @@ class Consts:
     # "Second look" tag: under 7 days old, seen at the previous scan too, price up more than 10% since then, 55%+ buyers
     SECOND = {"ageMax": 7, "up": 1.10, "ubrMin": 0.55}
     # Warning tags (owner, 25 Dec 2026): shown and measured only. No list, score, sort order or alert may read them.
-    WARN = {"holders": 40, "linked": 20, "past": 3, "tpw": 6, "perWallet": 100}
+    WARN = {"holders": 40, "linked": 20, "past": 3, "perWallet": 100}
 
 
 C = Consts()
@@ -143,7 +143,7 @@ def warn_tags(t: dict) -> list:
     if (t.get("crn") or 0) >= W["past"] and t.get("crf") == t["crn"]:
         out.append("past")
     pw = per_wallet(t)
-    if (t.get("tpw") or 0) >= W["tpw"] or (pw is not None and pw < W["perWallet"]):
+    if pw is not None and pw < W["perWallet"]:
         out.append("trading")
     return out
 
