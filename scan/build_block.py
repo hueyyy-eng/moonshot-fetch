@@ -104,9 +104,11 @@ class Consts:
     # Runners (experimental): already ran, but brand new with strong one-sided buying and heavy trading
     RUN = {"ageMax": 3, "ubrLo": 0.70, "ubrHi": 0.90, "turnMin": 10}
     # Score out of 100 = sum of the points a token earns; each line went with more 2x outcomes in both halves
-    SCORE = (("buyers", "buyer share 70-90%", 25), ("age", "1-7 days old", 20), ("move", "24h move +100-300%", 15),
-             ("chain", "Solana, BSC or Ethereum", 15), ("mcap", "market cap $1-2m", 10), ("turn", "trading 10x+ its liquidity", 10),
-             ("social", "has an X or site", 5))
+    # Score rebuilt 25 Dec 2026 (owner's decision, on cleaned prices): only traits whose edge held in BOTH halves
+    # of the history keep points. Dropped: buyer share 70-90% (was 25 - its edge faded to nothing), turnover 10x+
+    # (was 10) and has an X / site (was 5) - no steady edge in either half.
+    SCORE = (("move", "24h move +100-300%", 35), ("age", "1-7 days old", 25),
+             ("chain", "Solana, BSC or Ethereum", 25), ("mcap", "market cap $1-2m", 15))
     SCORE_CHAINS = ("solana", "bsc", "ethereum")
     # "tracks an asset": price stayed within ~15% over 7 days (stocks, wrapped coins, stable-like tokens)
     CALM = {"runMax": 1.15, "retrMax": 13}
@@ -134,7 +136,8 @@ def mainband(t) -> bool:
 
 
 def warn_tags(t: dict) -> list:
-    """keys of the warning tags a token shows. Same rules as warnTags() on the page."""
+    """keys of the three warning tags a token shows. Same rules as warnTags() on the page. (The under-$100-per-wallet
+    check moved from here into the noWash gate on 25 Dec 2026 - it blocks lists now instead of only warning.)"""
     W, out = C.WARN, []
     if (t.get("wt10") or 0) >= W["holders"]:
         out.append("holders")
@@ -142,9 +145,6 @@ def warn_tags(t: dict) -> list:
         out.append("linked")
     if (t.get("crn") or 0) >= W["past"] and t.get("crf") == t["crn"]:
         out.append("past")
-    pw = per_wallet(t)
-    if pw is not None and pw < W["perWallet"]:
-        out.append("trading")
     return out
 
 
@@ -160,7 +160,10 @@ def derive(t: dict) -> None:
     t["_ran"] = (t["run"] >= C.RAN_MULT) if run_ok else ((t.get("c24") is not None and t["c24"] >= C.RAN_24H))
     t["_parab"] = t.get("c6") is not None and t["c6"] > C.PARAB_6H
     turn = t.get("turn") or 0
-    t["_wash"] = turn > C.TURN_WASH or (turn > C.TURN_WASH_SOFT and t.get("tpw") is not None and t["tpw"] > C.TPW_MAX)
+    t["_washTurn"] = turn > C.TURN_WASH or (turn > C.TURN_WASH_SOFT and t.get("tpw") is not None and t["tpw"] > C.TPW_MAX)
+    pw = per_wallet(t)
+    t["_lowpw"] = pw is not None and pw < C.WARN["perWallet"]     # under $100 traded per wallet (owner, 25 Dec 2026)
+    t["_wash"] = t["_washTurn"] or t["_lowpw"]                    # both block every list through the "not wash-like" gate
     t["_honey"] = t.get("honey") == 1
     t["_partial"] = t.get("sec") == "explorer"
     sec = t.get("sec")
@@ -186,14 +189,11 @@ def derive(t: dict) -> None:
 
 def score(t: dict):
     """-> (points out of 100, [keys earned]). Same rules as score() on the page."""
-    u, a, c24, mc = t.get("ubr"), t.get("age"), t.get("c24"), t.get("mc")
-    ok = {"buyers": u is not None and C.RUN["ubrLo"] <= u < C.RUN["ubrHi"],
+    a, c24, mc = t.get("age"), t.get("c24"), t.get("mc")
+    ok = {"move": c24 is not None and 100 <= c24 < 300,
           "age": a is not None and 1 <= a < 7,
-          "move": c24 is not None and 100 <= c24 < 300,
           "chain": t.get("c") in C.SCORE_CHAINS,
-          "mcap": mc is not None and 1000 <= mc < 2000,
-          "turn": (t.get("turn") or 0) >= 10,
-          "social": bool(t.get("tw") or t.get("web"))}
+          "mcap": mc is not None and 1000 <= mc < 2000}
     parts = [k for k, _, _ in C.SCORE if ok[k]]
     return sum(p for k, _, p in C.SCORE if ok[k]), parts
 
@@ -266,7 +266,7 @@ def is_mom(t):
             and t.get("c") in C.MOM["chains"]
             and mc is not None and C.MOM["mcLo"] <= mc < C.MOM["mcHi"]
             and ubr is not None and C.MOM["ubrLo"] <= ubr < C.MOM["ubrHi"]
-            and not t["_honey"] and t["_g"]["safe"] is not False
+            and not t["_honey"] and not t["_lowpw"] and t["_g"]["safe"] is not False
             and not (is_short(t) or is_pull(t) or is_ign(t)))
 
 
@@ -294,7 +294,7 @@ def is_early(t):
 def is_brk(t):
     """Breakouts (11 Nov 2026): grew past $2m within the last 3 days (t["bko"] = days since it was first logged as one)."""
     return (t.get("band") == "b" and t.get("bko") is not None and t["bko"] < C.BRK["days"]
-            and (t.get("mc") or 0) >= C.MCAP_L[0] and not t["_honey"] and not crowded(t) and t["_g"]["safe"] is not False)
+            and (t.get("mc") or 0) >= C.MCAP_L[0] and not t["_honey"] and not t["_lowpw"] and not crowded(t) and t["_g"]["safe"] is not False)
 
 
 def second_look(t, prev) -> bool:
@@ -535,7 +535,7 @@ def main() -> int:
     pull = [t for t in tokens if is_pull(t) and not is_short(t)]
     ign = sorted([t for t in tokens if is_ign(t)], key=lambda t: -t["_acc"])
     mom = sorted([t for t in tokens if is_mom(t)], key=lambda t: -(t.get("turn") or 0))
-    runs = sorted([t for t in tokens if is_run(t)], key=lambda t: -t["_score"])
+    runs = []   # Runners list removed (owner, 25 Dec 2026): 0 of its 34 picks ever doubled. RUNHIST rows stay tracked.
     early = sorted([t for t in tokens if is_early(t)], key=lambda t: -t["_score"])
     brks = sorted([t for t in tokens if is_brk(t)], key=lambda t: -t["_score"])
     old_short = {t["sym"] for t in old_tokens if is_short(t)}
@@ -836,7 +836,7 @@ def main() -> int:
     print(json.dumps({k: summary[k] for k in ("now", "cand_at", "stale", "chains", "tokens", "shortlist_new", "shortlist_dropped",
                                                "pullback_new", "pullback_dropped", "changed")}, ensure_ascii=False))
     n_sl = sum(1 for t in tokens if t.get("sl"))
-    print(f"shortlist {len(short)} · pullback {len(pull)} · igniting {len(ign)} · momentum {len(mom)} (+{len(new_mom)}) · runners {len(runs)} (+{len(new_run)}) · early {len(early)} (+{len(new_early)}) · breakouts {len(brks)} (+{len(new_brk)}) · second look {n_sl} · history {len(hist)} (+{len(new_hist)}) · rejects {len(rej)}")
+    print(f"shortlist {len(short)} · pullback {len(pull)} · igniting {len(ign)} · momentum {len(mom)} (+{len(new_mom)}) · · early {len(early)} (+{len(new_early)}) · breakouts {len(brks)} (+{len(new_brk)}) · second look {n_sl} · history {len(hist)} (+{len(new_hist)}) · rejects {len(rej)}")
     return 0
 
 

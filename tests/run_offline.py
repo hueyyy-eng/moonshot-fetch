@@ -108,7 +108,7 @@ assert "elysium" in _C.MOM["chains"]
 # 8 Nov 2026 back-test changes: score, social as a warning, "tracks an asset", Runners
 from build_block import is_short, is_run, score as _score
 good = dict(_tok("solana"), sec="rugcheck", t10=20, rcs=1, mc=1500, ubr=0.75, age=2, c24=150, turn=12, c6=10, run=1.5, retr=10)
-evaluate(good); assert good["_score"] == 100 and good["_sparts"][0] == "buyers", (good["_score"], good["_sparts"])
+evaluate(good); assert good["_score"] == 100 and good["_sparts"][0] == "move", (good["_score"], good["_sparts"])
 nosoc = dict(good, tw=None); evaluate(nosoc)
 assert nosoc["_g"]["social"] is False and nosoc["_nf"] == 0 and is_short(nosoc), "no X / site warns but does not block"
 calm = dict(good, run=1.1, retr=5); evaluate(calm); assert calm["_calm"] and not good["_calm"]
@@ -120,10 +120,16 @@ old = dict(runner, age=5.0); evaluate(old); assert not is_run(old), "Runners are
 # 25 Dec 2026: warning tags - shown and measured, never used by a list, the score or the safety gate
 from build_block import warn_tags as _wt
 from fetch.safety import wallet_facts as _wf
-warned = dict(good, wt10=60, lnk=50, crn=8, crf=8, v24=50, ub=600, us=400); evaluate(warned)
-assert _wt(warned) == ["holders", "linked", "past", "trading"] and _wt(good) == _wt(dict(good, crn=4, crf=2, lnk=19.9, wt10=39.9)), _wt(good)
+warned = dict(good, wt10=60, lnk=50, crn=8, crf=8); evaluate(warned)
+assert _wt(warned) == ["holders", "linked", "past"] and _wt(good) == _wt(dict(good, crn=4, crf=2, lnk=19.9, wt10=39.9)), _wt(good)
 assert _wt(dict(good, tpw=9)) == _wt(good), "many trades per wallet is not a warning (it did not predict losses)"
 assert is_short(warned) and warned["_score"] == good["_score"] and warned["_g"] == good["_g"], "a warning tag changes nothing else"
+botty = dict(good, v24=50, ub=600, us=400); evaluate(botty)              # $50 traded per wallet in 24h
+assert botty["_lowpw"] and botty["_g"]["noWash"] is False and not is_short(botty), "under $100/wallet blocks lists (25 Dec 2026)"
+from build_block import is_mom as _ismom
+m2 = dict(good, v24=50, ub=600, us=400, age=1.5, ubr=0.8, mc=1200); evaluate(m2)
+assert not _ismom(m2), "under $100/wallet blocks Momentum too"
+assert "trading" not in _wt(botty), "low per-wallet moved from warning tag into the gate"
 _r2 = dict(ta="T", pa="P"); _wf(_r2, {"token": {"supply": 100}, "graphInsidersDetected": 2, "insiderNetworks": [{"tokenAmount": 177}]})
 assert "lnk" not in _r2 and "wt10" not in _r2 and "crn" not in _r2, ("nonsense or missing figures give no tag", _r2)
 _jc = next(t for t in out["TOKENS"] if t["c"] == "solana")
@@ -152,7 +158,7 @@ from fetch.common import SGT as _SGT
 assert _q.quiet(_dt(2026, 11, 9, 23, 5, tzinfo=_SGT)) and _q.quiet(_dt(2026, 11, 9, 6, 59, tzinfo=_SGT))
 assert not _q.quiet(_dt(2026, 11, 9, 7, 0, tzinfo=_SGT)) and not _q.quiet(_dt(2026, 11, 9, 22, 59, tzinfo=_SGT))
 _m = _q.message({"sym": "T", "pa": "abc", "_score": 70, "_sparts": ["buyers"], "mc": 1200, "liq": 150, "ubr": 0.76,
-                 "c24": 150, "c6": 20, "age": 1.4, "sec": "rugcheck", "_ran": False}, "U")
+                 "c24": 150, "c6": 20, "age": 1.4, "sec": "rugcheck", "_ran": False}, "M")
 assert "score 70/100" in _m and "Not a recommendation" in _m and "2x" not in _m.lower().replace("2×", "")
 # 13 Nov 2026: self-restarting quick-check chain - next slot at least 30 min away, overnight one relay wait
 from quick_next import plan as _plan

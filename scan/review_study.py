@@ -446,7 +446,7 @@ def warnings_block(first, extra, price):
         later = [v for d, v in sorted(price.get(k, {}).items()) if d > d0]
         if not later or max(later) / t["px"] > MAX_SANE:
             continue
-        tags = warn_tags(t)
+        tags = warn_tags(t) + (["trading"] if (per_wallet(t) or 10**9) < C.WARN["perWallet"] else [])
         r = {"px": t["px"], "pxMax": max(later), "pxNow": later[-1]}
         for g, known in has.items():
             if known(t):
