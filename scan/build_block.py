@@ -37,7 +37,7 @@ MAX_JUMP = 1000   # a re-price above 1000x the logged price is bad data (usually
 MINLIQ = 25.0
 CANDLE_KEYS = ("run", "retr", "vvp", "nd", "cs", "noCd", "ub", "us", "ubr", "tpw", "lpk")
 SAFETY_KEYS = ("sec", "rcs", "lpk", "t10", "hld", "stx", "sstx", "mint", "frz", "tb", "t1", "pool", "cN", "ver",
-               "own", "cnm", "honey", "hpOk", "hpInc", "rk")
+               "own", "cnm", "honey", "hpOk", "hpInc", "rk", "wt10", "lnk", "crn", "crf")
 NAMES = {"solana": "Solana", "ethereum": "Ethereum", "robinhood": "Robinhood Chain", "optimism": "Optimism", "ink": "Ink", "near": "Near",
          "tron": "Tron", "unichain": "Unichain", "base": "Base", "bsc": "BSC", "arbitrum": "Arbitrum", "pulsechain": "PulseChain",
          "xrpl": "XRP Ledger", "plasma": "Plasma", "polygon": "Polygon", "avax": "Avalanche", "hyperliquid": "Hyperliquid",
@@ -121,6 +121,8 @@ class Consts:
     BRK = {"days": 3}
     # "Second look" tag: under 7 days old, seen at the previous scan too, price up more than 10% since then, 55%+ buyers
     SECOND = {"ageMax": 7, "up": 1.10, "ubrMin": 0.55}
+    # Warning tags (owner, 25 Dec 2026): shown and measured only. No list, score, sort order or alert may read them.
+    WARN = {"holders": 40, "linked": 20, "past": 3, "perWallet": 100}
 
 
 C = Consts()
@@ -129,6 +131,27 @@ C = Consts()
 def mainband(t) -> bool:
     """the five main lists only take the $500k-$2m moonshot band (rows saved before bands existed count as that)"""
     return t.get("band") not in ("l", "e", "b", "x")
+
+
+def warn_tags(t: dict) -> list:
+    """keys of the warning tags a token shows. Same rules as warnTags() on the page."""
+    W, out = C.WARN, []
+    if (t.get("wt10") or 0) >= W["holders"]:
+        out.append("holders")
+    if (t.get("lnk") or 0) >= W["linked"]:
+        out.append("linked")
+    if (t.get("crn") or 0) >= W["past"] and t.get("crf") == t["crn"]:
+        out.append("past")
+    pw = per_wallet(t)
+    if pw is not None and pw < W["perWallet"]:
+        out.append("trading")
+    return out
+
+
+def per_wallet(t: dict):
+    """24h volume in $ per trading wallet"""
+    n = (t.get("ub") or 0) + (t.get("us") or 0)
+    return t["v24"] * 1000 / n if n and t.get("v24") else None
 
 
 def derive(t: dict) -> None:

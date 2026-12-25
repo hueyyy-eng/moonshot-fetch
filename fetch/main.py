@@ -144,6 +144,10 @@ def main(repo_root: str) -> int:
             safety.run(http, st, tokens)
         except Exception as e:  # noqa: BLE001
             st.fail("safety", f"safety stage crashed: {e}")
+        try:
+            safety.wallet_checks(http, st, tokens)       # facts for the warning tags only (25 Dec 2026)
+        except Exception as e:  # noqa: BLE001
+            st.partial("wallet_tags", f"crashed: {e}")
 
     # STEP 4b support — re-price the track record's pairs
     stage(http, "reprice")

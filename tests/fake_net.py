@@ -223,6 +223,11 @@ class FakeNet:
                 return {"data": [{"attributes": {"address": p["pairAddress"]}} for p in mine]}
             return None
         # ---------------- rug checks
+        if host == "api.rugcheck.xyz" and path.endswith("/report"):
+            return {"token": {"supply": 1000}, "creator": "CR", "graphInsidersDetected": 9, "topHolders": [
+                        {"address": "A1", "owner": "POOL", "pct": 60.0}, {"address": "A2", "owner": "W", "pct": 41.0}],
+                    "knownAccounts": {"POOL": {"name": "x", "type": "AMM"}}, "insiderNetworks": [{"tokenAmount": 250}, {"tokenAmount": 10}],
+                    "creatorTokens": [{"mint": m, "marketCap": 2000} for m in "abc"]}
         if host == "api.rugcheck.xyz":
             return {"score_normalised": 1, "risks": [{"name": "Low amount of LP Providers", "level": "warn"}], "lpLockedPct": 96.04}
         if host == "api.gopluslabs.io":
