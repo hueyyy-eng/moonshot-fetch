@@ -32,6 +32,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from pattern_study import js_const  # noqa: E402
+from price_clean import add_scan, clean_all  # noqa: E402
 from build_block import evaluate, is_short, is_pull, is_ign, is_mom, is_run, crowded, C  # noqa: E402
 
 SGT = timezone(timedelta(hours=8))
@@ -61,24 +62,20 @@ def med(v):
 def load(root: str):
     snaps = sorted(d for d in os.listdir(os.path.join(root, "snapshots"))
                    if os.path.exists(os.path.join(root, "snapshots", d, "scan.json")))
-    price, recs, first, extra = {}, {}, {}, {}
+    raw, recs, first, extra = {}, {}, {}, {}
     for d in snaps:
         try:
             s = json.load(open(os.path.join(root, "snapshots", d, "scan.json"), encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        for k, v in (s.get("PRICES") or {}).items():
-            if v:
-                price.setdefault(k.lower(), {})[d] = float(v)
+        add_scan(raw, d, s)
         for t in s.get("TOKENS") or []:
             if not t.get("pa"):
                 continue
             k = f"{t['c']}:{t['pa']}".lower()
-            if t.get("px"):
-                price.setdefault(k, {})[d] = float(t["px"])
             recs.setdefault(k, []).append((d, t))
             (extra if t.get("band") in NEW_BANDS else first).setdefault(k, (d, t))
-    return snaps, price, recs, first, extra
+    return snaps, clean_all(raw), recs, first, extra     # false zeros and false jumps left out (25 Dec 2026)
 
 
 # ---------------------------------------------------------------- exit rules (one $1 position, scan by scan)

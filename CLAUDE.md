@@ -179,6 +179,17 @@ If a change would break one of them, stop and ask first.
 - Track record and Price tracking show these six outcome tiles: **2x, 5x, 10x, Down 50%, Down 100%**
   and **"In between −49% to +99%"**. Keep all six.
 
+## Price checks (25 Dec 2026)
+
+- **False zeros:** DexScreener leaves quiet pairs out of its answer; they used to be saved as price 0 ("dead"). **False jumps:**
+  a pool emptied by its creator shows a frozen, absurd price (e.g. 299x) nobody can sell at; it used to count as "10x".
+- `quotes` in `fetch/reprice.py` now asks **GeckoTerminal** (price + pool size) about every missing pair, pool under $1,000
+  and jump above 5x. 0 = confirmed gone. Not confirmed = left out, asked again next scan (max 45 calls per scan). Scans
+  checked this way carry `PRICES_CHECKED`. The quick check's Micro watch and List watch use the same function.
+- Older snapshots are never edited. `scan/price_clean.py` leaves their false zeros and false jumps out for the page builder,
+  the pattern study and the review study, and the builder works out every logged row's peak and low again at each scan.
+  Never read `PRICES` from old snapshots without it. Counts are in `latest/status.json` (`reprice` → `second_source`).
+
 ## To-do: where the code does not match these rules yet
 
 Recorded 18 Oct 2026. Not fixed yet — only change these when the owner asks.

@@ -183,6 +183,7 @@ def main(repo_root: str) -> int:
         "perp_slugs_present": ch.get("perp_slugs_present", []),
         "TOKENS": [clean_token(t) for t in tokens],
         "PRICES": prices,
+        "PRICES_CHECKED": 1,      # zeros and sudden jumps were confirmed with a second source (25 Dec 2026)
     }
     dump_json(os.path.join(repo_root, "snapshots", snap_dir, "scan.json"), out)
     dump_json(os.path.join(repo_root, "latest", "scan.json"), out)
