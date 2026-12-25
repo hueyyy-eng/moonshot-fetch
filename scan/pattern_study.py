@@ -26,6 +26,9 @@ import statistics
 import sys
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from price_clean import add_scan, clean_all  # noqa: E402
+
 SGT = timezone(timedelta(hours=8))
 MAX_SANE_PEAK = 200.0          # a peak above 200x in a day or two is treated as a bad price reading and dropped
 START, END = "/*PATTERN-START*/", "/*PATTERN-END*/"
@@ -145,21 +148,18 @@ def study(root: str, page: str, nar_path: str) -> dict:
                     lists[k] = L
 
     first: dict[str, tuple[str, dict]] = {}
-    price: dict[str, dict[str, float]] = {}
+    raw: dict = {}
     for d in days:
         s = snaps[d]
-        for k, v in (s.get("PRICES") or {}).items():
-            if v is not None:
-                price.setdefault(k.lower(), {})[d] = float(v)
+        add_scan(raw, d, s)
         for t in s.get("TOKENS") or []:
             if not t.get("pa"):
                 continue
             k = key(t["c"], t["pa"])
-            if t.get("px"):
-                price.setdefault(k, {})[d] = float(t["px"])
             if t.get("band") not in ("e", "b", "x"):     # 11 Nov 2026 bands: studied in the Review tab instead
                 first.setdefault(k, (d, t))
 
+    price = clean_all(raw)                               # false zeros and false jumps left out (25 Dec 2026)
     rows = []
     dropped = 0
     for k, (d0, t) in first.items():

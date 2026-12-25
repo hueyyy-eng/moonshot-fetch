@@ -30,7 +30,7 @@ import os
 import sys
 from datetime import datetime, timedelta
 
-from . import discover, candles, safety
+from . import discover, candles, reprice, safety
 from .common import Http, Status, now_utc, SGT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -126,6 +126,15 @@ def load_watch(repo_root: str) -> list:
     return []
 
 
+def check_prices(http, by_chain: dict, last) -> dict:
+    """{"chain:pair": price}; 0 = confirmed gone, absent = not sure (see fetch/reprice.py)"""
+    rows = [(c, r) for c, rs in by_chain.items() for r in rs]
+    want = {c: {r["pa"]: None for r in rs} for c, rs in by_chain.items()}
+    old = {f"{c}:{r['pa']}".lower(): last(r) for c, r in rows if last(r)}
+    dead = {f"{c}:{r['pa']}".lower() for c, r in rows if r.get("dead")}
+    return reprice.quotes(http, want, old, dead, max_gt=10)[0]
+
+
 def update_watch(http, repo_root: str, found: list, now) -> dict:
     """Write down new micro/early tokens, then re-price every row of the last 45 days (DexScreener, 30 per call)."""
     rows = load_watch(repo_root)
@@ -150,30 +159,28 @@ def update_watch(http, repo_root: str, found: list, now) -> dict:
     for r in rows:
         if r.get("tNow") != stamp:
             by_chain.setdefault(r["c"], []).append(r)
+    # zeros and sudden jumps are confirmed with a second source; what stays unsure keeps its old price
+    got = check_prices(http, by_chain, lambda r: r.get("pxNow") or r.get("pxLive") or r.get("px"))
     n_ok = n_gone = 0
     for chain, rs in by_chain.items():
-        for i in range(0, len(rs), 30):
-            batch = rs[i:i + 30]
-            if http.out_of_time():
-                break
-            try:
-                j = http.get(f"{discover.DS_API}/latest/dex/pairs/{chain}/{','.join(r['pa'] for r in batch)}", retries=2)
-            except Exception:  # noqa: BLE001 - a failed batch keeps its old prices
+        for r in rs:
+            p = got.get(f"{chain}:{r['pa']}")
+            if p is None:
                 continue
-            seen = {}
-            for p in (j or {}).get("pairs") or []:
-                if p.get("priceUsd") not in (None, ""):
-                    seen[p["pairAddress"].lower()] = float(p["priceUsd"])
-            for r in batch:
-                p = seen.get(r["pa"].lower(), 0.0)      # a pair DexScreener no longer knows counts as gone (0)
-                n_gone += int(p == 0)
-                n_ok += 1
-                r["pxNow"], r["tNow"] = p, stamp
-                r["pxMax"] = max(r.get("pxMax") or 0, p)
-                r["pxMin"] = min(r.get("pxMin") if r.get("pxMin") is not None else p, p)
-                for m in (2, 5, 10):                    # hours from first seen to the first check at 2x / 5x / 10x
-                    if r.get(f"h{m}") is None and r["px"] and p >= m * r["px"]:
-                        r[f"h{m}"] = round((now - datetime.fromisoformat(r["t0"])).total_seconds() / 3600, 1)
+            n_gone += int(p == 0)
+            n_ok += 1
+            if p == 0:
+                if r.get("pxNow"):
+                    r["pxLive"] = r["pxNow"]                # last live price, to judge a later comeback
+                r["dead"] = 1
+            else:
+                r.pop("dead", None)
+            r["pxNow"], r["tNow"] = p, stamp
+            r["pxMax"] = max(r.get("pxMax") or 0, p)
+            r["pxMin"] = min(r.get("pxMin") if r.get("pxMin") is not None else p, p)
+            for m in (2, 5, 10):                    # hours from first seen to the first check at 2x / 5x / 10x
+                if r.get(f"h{m}") is None and r["px"] and p >= m * r["px"]:
+                    r[f"h{m}"] = round((now - datetime.fromisoformat(r["t0"])).total_seconds() / 3600, 1)
     os.makedirs(os.path.dirname(WATCH), exist_ok=True)
     with open(WATCH, "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
@@ -220,25 +227,21 @@ def update_list_watch(http, repo_root: str, now) -> dict:
         if r.get("t0", "") >= live_cut and len(r.get("series") or []) < LW_SERIES_MAX:
             by_chain.setdefault(r["c"], []).append(r)
     n_pt = 0
+    live = lambda r: next((p for _, p in reversed(r.get("series") or []) if p), r.get("px"))  # noqa: E731
+    got = check_prices(http, by_chain, live)
     for chain, rs in by_chain.items():
-        for i in range(0, len(rs), 30):
-            batch = rs[i:i + 30]
-            if http.out_of_time():
-                break
-            try:
-                j = http.get(f"{discover.DS_API}/latest/dex/pairs/{chain}/{','.join(r['pa'] for r in batch)}", retries=2)
-            except Exception:  # noqa: BLE001 - a failed batch just misses one point
+        for r in rs:
+            px = got.get(f"{chain}:{r['pa']}")
+            if px is None:                          # not confirmed: this check has no point, never a false 0
                 continue
-            seen = {}
-            for p in (j or {}).get("pairs") or []:
-                if p.get("priceUsd") not in (None, ""):
-                    seen[p["pairAddress"].lower()] = float(p["priceUsd"])
-            for r in batch:
-                px = seen.get(r["pa"].lower(), 0.0)     # a pair DexScreener no longer knows counts as gone (0)
-                r.setdefault("series", []).append([stamp, px])
-                n_pt += 1
-                if r.get("px") is None and px > 0:
-                    r["px"] = px                        # baseline: the first live price after the page listed it
+            r.setdefault("series", []).append([stamp, px])
+            n_pt += 1
+            if px == 0:
+                r["dead"] = 1
+            else:
+                r.pop("dead", None)
+            if r.get("px") is None and px > 0:
+                r["px"] = px                        # baseline: the first live price after the page listed it
     os.makedirs(os.path.dirname(LWATCH), exist_ok=True)
     with open(LWATCH, "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))

@@ -1,0 +1,27 @@
+name: TEMP live test of the price check (publishes nothing, removed after)
+on:
+  push:
+    branches: [claude/funny-goodall-y0z745]
+    paths: [.github/workflows/zz-live.yml]
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11"}
+      - run: pip install -q -r requirements.txt
+      - run: |
+          python -u - <<'PY'
+          import json, time
+          from fetch import reprice
+          from fetch.common import Http, Status
+          h, st = Http(budget_s=2100), Status(); h.pace("api.geckoterminal.com", 12)
+          t = time.time(); p = reprice.run(h, st, ".", json.load(open("latest/scan.json"))["TOKENS"])
+          print("RESULT", round((time.time()-t)/60, 1), "min", st.as_dict()["sources"]["reprice"], dict(h.calls), dict(h.n429))
+          json.dump(p, open("prices.json", "w"))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: prices, path: prices.json, retention-days: 1}

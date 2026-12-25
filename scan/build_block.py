@@ -28,6 +28,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 import auto_nar
+from price_clean import JUMP, clean, load_raw
 
 SGT = timezone(timedelta(hours=8))
 KEEP_DAYS = 60
@@ -540,17 +541,45 @@ def main() -> int:
     c_hit2x, c_tozero = [], []        # near-misses (REJECTS) - reported separately, never as picks
     bad_px: list[str] = []
 
-    # clean peaks recorded before the MAX_JUMP guard existed (e.g. 659,611x on a token now at zero)
-    for row in hist + rej:
+    # peaks and lows are worked out again from the cleaned price history (25 Dec 2026): earlier scans had written down
+    # false zeros (quiet pairs) and false jumps (emptied pools showing a frozen price) as real prices
+    root = os.path.dirname(os.path.dirname(os.path.abspath(a.page)))
+    names, raw_px = load_raw(root)
+    checked = bool(scan.get("PRICES_CHECKED"))
+    all_logs = hist + rej + ign_hist + mom_hist + run_hist + early_hist + brk_hist
+    for row in all_logs:
         px = row.get("px") or 0
-        if px and (row.get("pxMax") or 0) / px > MAX_JUMP:
-            now_px = row.get("pxNow") or 0
-            row["pxMax"] = now_px if px <= now_px <= px * MAX_JUMP else px
-            row["dMax"] = 0 if row["pxMax"] == px else row.get("dMax", 0)
-            bad_px.append(f"{row['sym']} ({row['c']}) old peak reset")
+        if not px:
+            continue
+        seen_px = raw_px.get(f"{row['c']}:{row['pa']}".lower()) or {}
+        later = [(d, *seen_px[d]) for d in names if d in seen_px and (d[:10] > row["d"] or d == row["d"] + "-pm")]
+        pts = [(d, v) for d, v in clean([("listed", px, True)] + later) if v > 0 and d != "listed"]
+        if not pts:                                  # no believable price since it was listed: no peak either
+            if (names and names[0] <= row["d"]) or (row.get("pxMax") or 0) / px > MAX_JUMP:
+                if (row.get("pxMax") or 0) > px * 1.5:
+                    bad_px.append(f"{row['sym']} ({row['c']}) {row['pxMax'] / px:,.1f}x -> 1.0x")
+                if (row.get("pxNow") or 0) > JUMP * px:
+                    row["pxNow"] = px
+                row["pxMax"], row["dMax"] = max(px, row.get("pxNow") or 0), 0
+            continue
+        d0 = datetime.strptime(row["d"], "%Y-%m-%d")
+        peak, dmax = px, 0
+        if row.get("pxMax") and row["pxMax"] / px <= MAX_JUMP \
+                and (d0 + timedelta(days=row.get("dMax") or 0)).strftime("%Y-%m-%d") < names[0]:
+            peak, dmax = max(px, row["pxMax"]), row.get("dMax") or 0      # seen before the first kept snapshot
+        for d, v in pts:
+            if v > peak:
+                peak, dmax = v, (datetime.strptime(d[:10], "%Y-%m-%d") - d0).days
+        if (row.get("pxMax") or 0) > peak * 1.5:
+            bad_px.append(f"{row['sym']} ({row['c']}) {row['pxMax'] / px:,.1f}x -> {peak / px:.1f}x")
+        if (row.get("pxNow") or 0) > JUMP * pts[-1][1]:
+            row["pxNow"] = pts[-1][1]
+        row["pxMax"], row["dMax"] = max(peak, row.get("pxNow") or 0), dmax
+        if row.get("pxMin") is not None:
+            row["pxMin"] = min([px] + [v for _, v in pts])
 
     def reprice(row, h2, tz):
-        if not reprice_ok or row.get("d", "") < cutoff:
+        if not reprice_ok or (row.get("d", "") < cutoff and row.get("pxNow") != 0):
             return
         key = f"{row['c']}:{row['pa']}"
         if key not in prices:
@@ -560,7 +589,9 @@ def main() -> int:
         if px and p / px > MAX_JUMP:
             bad_px.append(f"{row['sym']} ({row['c']}) {p / px:,.0f}x ignored")
             return
-        was = row.get("pxNow")
+        was, peak = row.get("pxNow"), row.get("pxMax") or 0
+        if not checked and p > JUMP * max(peak, px):       # a scan from before 25 Dec 2026: jump not confirmed
+            return
         if row.get("l") in ("S", "P", "I", "M", "U", "E", "B"):              # lowest price seen since listing (picks + igniting only)
             lo = row.get("pxMin")
             if lo is None:                                  # rows logged before lows were tracked: start from what is known
@@ -571,7 +602,7 @@ def main() -> int:
         if p > (row.get("pxMax") or 0):
             row["pxMax"] = p
             row["dMax"] = (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(row["d"], "%Y-%m-%d")).days
-        if px and (was or 0) / px < 2 <= p / px:
+        if px and (was or 0) / px < 2 <= p / px and (was or peak / px < 2):   # back from a false 0 is not a new hit
             h2.append(row)
         if p == 0 and (was or 0) > 0:
             tz.append(row)
@@ -590,8 +621,11 @@ def main() -> int:
         reprice(r, e_hit2x, e_tozero)
     for r in brk_hist:
         reprice(r, b_hit2x, b_tozero)
+    for r in all_logs:
+        if r.get("pxNow") == 0 and r.get("pxMin") is not None:
+            r["pxMin"] = 0.0
     if bad_px:
-        notes.append("implausible re-prices ignored (>" + str(MAX_JUMP) + "x entry): " + "; ".join(bad_px[:12]))
+        notes.append(f"{len(bad_px)} false price jumps left out: " + "; ".join(bad_px[:12]))
     have = {(r["pa"].lower(), r["l"]) for r in hist}
     new_hist, new_ign, new_mom, new_run, new_early, new_brk = [], [], [], [], [], []
     if not tokens_carried:

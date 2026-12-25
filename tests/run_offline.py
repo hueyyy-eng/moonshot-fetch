@@ -144,6 +144,35 @@ _m = _q.message({"sym": "T", "pa": "abc", "_score": 70, "_sparts": ["buyers"], "
 assert "score 70/100" in _m and "Not a recommendation" in _m and "2x" not in _m.lower().replace("2×", "")
 # 13 Nov 2026: self-restarting quick-check chain - next slot at least 30 min away, overnight one relay wait
 from quick_next import plan as _plan
+# 25 Dec 2026: false zeros and false jumps. Every missing pair, empty pool and sudden jump is asked at a second source
+from fetch.reprice import quotes as _quotes
+class _TwoSources:
+    def __init__(self, ds, gt): self.ds, self.gt, self.n = ds, gt, 0
+    def out_of_time(self): return False
+    def get(self, url, **kw):
+        if "dexscreener" in url:
+            return {"pairs": [{"pairAddress": a, "priceUsd": str(p), "liquidity": {"usd": q}} for a, (p, q) in self.ds.items()]}
+        self.n += 1
+        if self.gt is None: raise ConnectionError("down")
+        return {"data": [{"attributes": {"address": a, "base_token_price_usd": str(p), "reserve_in_usd": str(q)}} for a, (p, q) in self.gt.items()]}
+_want = {"bsc": {x: None for x in ("OK", "QUIET", "GONE", "FROZEN", "REAL", "NOBODY")}}
+_last = {"bsc:ok": 1.0, "bsc:quiet": 1.0, "bsc:gone": 1.0, "bsc:frozen": 1.0, "bsc:real": 1.0}
+_ds = {"OK": (1.2, 9e4), "FROZEN": (299.0, 9e4), "REAL": (7.0, 9e5)}
+_o, _n = _quotes(_TwoSources(_ds, {"QUIET": (0.9, 5e4), "GONE": (1.0, 0), "FROZEN": (299.0, 0), "REAL": (6.8, 9e5)}), _want, _last)
+assert _o == {"bsc:OK": 1.2, "bsc:QUIET": 0.9, "bsc:GONE": 0.0, "bsc:FROZEN": 0.0, "bsc:REAL": 6.8, "bsc:NOBODY": 0.0}, _o
+_o, _n = _quotes(_TwoSources(_ds, None), _want, _last)
+assert _o == {"bsc:OK": 1.2} and _n["unsure"] == 5, ("second source down: missing, never zero", _o, _n)
+_t = _TwoSources({}, {}); _o, _n = _quotes(_t, {"bsc": {"GONE": None}}, _last, {"bsc:gone"})
+assert _o == {"bsc:GONE": 0.0} and _t.n == 0, "a pair already confirmed gone is not asked again"
+from price_clean import clean as _clean
+_v = lambda pts: [v for _, v in _clean([(i, p, ok) for i, (p, ok) in enumerate(pts)])]
+_r = lambda *ps: [(p, False) for p in ps]
+assert _v(_r(1, 0, 0, 1.1, 1.2)) == [1, 1.1, 1.2], "a zero that comes back was false"
+assert _v(_r(1, 299, 299, 0, 0)) == [1, 0.0], "a frozen jump is no peak; the token is gone"
+assert _v(_r(1, 5, 5.2, 4.7)) == [1, 5, 5.2, 4.7], "a real jump keeps moving"
+assert _v([(1, True), (8, True), (7, False)]) == [1, 8, 7], "a jump seen with its pool size counts"
+assert _v([(299, False), (1, True), (1.2, True)]) == [1, 1.2], "a false first reading is measured against the first sure price"
+assert _v([(1, True), (9000, True), (1.1, False)]) == [1, 1.1], "above 50x between two readings is never believed"
 _w, _r, _s = _plan(_dt(2026, 11, 13, 9, 35, tzinfo=_SGT)); assert (_s.hour, _s.minute, _r) == (11, 23, False), (_s, _r)
 _w, _r, _s = _plan(_dt(2026, 11, 13, 9, 0, tzinfo=_SGT)); assert (_s.hour, _r) == (11, False), "23 min to 9:23 is too close"
 _w, _r, _s = _plan(_dt(2026, 11, 13, 21, 35, tzinfo=_SGT)); assert _r and _s.hour == 7 and _w <= 330 * 60, "overnight: relay"
@@ -162,6 +191,8 @@ class _LwH:
     def out_of_time(self): return False
     def get(self, url, retries=2, **kw):
         pa = url.rsplit("/", 1)[-1].split(",")[0]
+        if "geckoterminal" in url:
+            raise ConnectionError("second source down")
         return {"pairs": [{"pairAddress": pa, "priceUsd": str(self.px)}]} if self.px else {"pairs": []}
 _cwd = _os.getcwd(); _os.chdir(_lwroot)
 try:
@@ -172,8 +203,8 @@ try:
     rows_ = _json.load(open(_q.LWATCH))
     assert r1_["added"] == 2 and r2_["added"] == 0, (r1_, r2_)              # AA counted once, not twice
     aa = next(r for r in rows_ if r["sym"] == "AA")
-    assert aa["l"] == "S" and aa["px"] == 2.0 and len(aa["series"]) == 3, aa  # S wins for a token on both lists
-    assert [p for _, p in aa["series"]] == [0.0, 2.0, 5.0]
+    assert aa["l"] == "S" and aa["px"] == 2.0 and len(aa["series"]) == 2, aa  # S wins for a token on both lists
+    assert [p for _, p in aa["series"]] == [2.0, 5.0], "an unconfirmed zero is left out"
     old = dict(aa, pa="POLD", sym="OLD", t0=(_now - _td2(days=9)).isoformat(timespec="minutes"), series=[])
     _json.dump(rows_ + [old], open(_q.LWATCH, "w"))
     _q.update_list_watch(_LwH(9.0), _lwroot, _now + _td2(hours=6))
@@ -234,8 +265,10 @@ assert status["sources"]["blockscout"]["explorer"] == 1 and status["sources"]["b
 # ---------------- prices / reprice
 assert f"solana:{SOL_PAIR}" in out["PRICES"] and out["PRICES"][f"solana:{SOL_PAIR}"] == 0.00097
 seed = json.load(open(os.path.join(root, "seed_pairs.json")))
+info = status["sources"]["reprice"]["second_source"]
 missing = [p for p in seed if f"{p['c']}:{p['pa']}" not in out["PRICES"]]
-assert not missing, f"every seed pair must get a price (0 when unknown): {missing[:3]}"
+assert len(missing) <= info["unsure"], f"a seed pair without a price must be counted as unsure: {missing[:3]} {info}"
+assert out["PRICES_CHECKED"] == 1
 zeros = sum(1 for k, v in out["PRICES"].items() if v == 0)
 print(f"\nprices: {len(out['PRICES'])} entries, {zeros} unknown→0")
 
