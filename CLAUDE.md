@@ -112,7 +112,7 @@ If a change would break one of them, stop and ask first.
 
 - **◌ Early watch** (experimental): `$200k–$500k` band (`e`, `MCAP_E`), searched on the core chains only
   (`EARLY_CHAINS` in `fetch/main.py`). Rule: at least 1 day old, buyers 50%+ (not 90%+), liquidity gate, not
-  collapsing, no wash trading, no honeypot, rug checks not failed. **Its own list** — never on the five main lists and
+  collapsing, no wash trading, no honeypot, rug checks not failed. **Its own list** — never on the four main lists and
   never in a Telegram alert until a review approves it. Logged as `EARLYHIST` (list code `E`).
 - **↗ Breakouts:** a token seen in the $200k–$2m bands in the last 7 days (`breakout_watch` in `fetch/main.py`) that is
   now above $2m (band `b`), shown for **3 days** from the first scan it appears (`bko`). Logged as `BRKHIST` (code `B`).
@@ -138,6 +138,8 @@ If a change would break one of them, stop and ask first.
   (was 10) and has X/site (was 5) lost their points — no steady edge in both halves. Same rules in
   `scan/build_block.py` (`score`) and `site/page.html` (`score`); the points table and back-test results are shown
   under "How the Score works" in the How to use tab. Change the points only after a review, in both places.
+  The new points were chosen on all data up to 25 Dec, so they are **not proven yet**: Review block 4b (`score_compare`)
+  compares old and new on tokens first seen after the change. Judged at the 4 Jan 2027 review.
 - **"Has an X or a site" is a warning, not a gate** (`SOFT_GATES`): it is still shown, with a grey "no X / site" tag,
   but never keeps a token off a list.
 - **"tracks an asset"** (grey tag): price stayed within ~15% over 7 days (`run` ≤ 1.15 and `retr` ≤ 13). Never removed;
