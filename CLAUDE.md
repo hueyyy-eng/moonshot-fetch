@@ -160,7 +160,8 @@ If a change would break one of them, stop and ask first.
   already read from GoPlus / Blockscout. Fields `wt10`, `lnk`, `crn`, `crf`. **Never write Solana holder data into `t10`**: the safety
   gate reads `t10`, so that would change the lists. No data = no tag.
 - Same rules in `warn_tags` (`scan/build_block.py`) and `warnTags` (`site/page.html`); `scan/verify_page.py` compares them.
-  Results per tag are in the Review tab (block 13).
+  Results per tag are in the Review tab (block 13), with the two halves of "unusual trading" apart: on 25 Dec 2026, among
+  first-seen $500k-2m tokens, under $100 per wallet did worse (4% doubled vs 15%), 6+ trades per wallet did not (19% vs 13%).
 
 ## Narrative labels
 

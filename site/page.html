@@ -3226,7 +3226,10 @@ function warnTip(k,t){
   if(k==="holders") return "The 10 biggest wallets hold "+t.wt10+"% of all coins (pools and burned coins not counted). If a few of them sell, the price can collapse."+end;
   if(k==="linked") return "RugCheck found a group of wallets that passed this coin between each other, linked to "+t.lnk+"% of all coins. They may belong to one person who can sell together. An estimate, not proof."+end;
   if(k==="past") return "The same creator launched "+t.crn+" other coins and every one is now worth under $10k."+end;
-  return "Trading looks unusual: "+(t.tpw==null?"?":t.tpw)+" trades and $"+(pw==null?"?":Math.round(pw).toLocaleString())+" traded per wallet in 24h. "+WARN.tpw+"+ trades per wallet, or under $"+WARN.perWallet+" per wallet, can mean bots making a coin look busy."+end;
+  const why=[];
+  if((t.tpw||0)>=WARN.tpw) why.push(t.tpw+" trades per wallet in 24h ("+WARN.tpw+"+ can mean bots). In past scans these tokens did not do worse than others.");
+  if(pw!=null && pw<WARN.perWallet) why.push("Only $"+Math.round(pw)+" traded per wallet in 24h (under $"+WARN.perWallet+" can mean many small fake wallets). In past scans about 4% of these doubled, against 15% of other $500k–2m tokens.");
+  return why.join(" ")+end;
 }
 function derive(t){
   const runOk = t.run!=null && t.run>0;                       // run===0 means the candle low was unusable
@@ -4189,10 +4192,10 @@ function renderReview(){
   if(WG){
     h+=`<h3>13. Warning tags — do tagged tokens really do worse?</h3>`;
     h+=tbl(["Every token, from the scan it was first seen","Tokens","Reached 2×","5× / 10×","Now down 50%+","Went to ~zero"],
-      ["holders","linked","past","trading"].filter(k=>WG[k]).flatMap(k=>[
-        rt("⚠ "+WARN_NAME[k],WG[k].tagged).replace(P(WG[k].tagged.down50),P(WG[k].tagged.down50)+was(x=>x.warnings&&x.warnings[k],P)),
-        rt("Checked, no "+WARN_NAME[k]+" tag",WG[k].clean)]));
-    h+=`<p class="note">A tag is worth trusting only if its row does clearly worse than the row under it, on 30+ tokens. "Unusual trading" uses every scan since 19 Sep 2026; the other three have data only from 25 Dec 2026 on.</p>`;
+      [["holders","few big holders"],["linked","linked wallets"],["past","past coins failed"],["trades","6+ trades per wallet"],["small","under $100 per wallet"]].filter(([k])=>WG[k]).flatMap(([k,nm])=>[
+        rt("⚠ "+nm,WG[k].tagged).replace(P(WG[k].tagged.down50),P(WG[k].tagged.down50)+was(x=>x.warnings&&x.warnings[k],P)),
+        rt("Checked, not flagged",WG[k].clean)]));
+    h+=`<p class="note">A tag is worth trusting only if its row does clearly worse than the row under it, on 30+ tokens. The last two pairs are the two halves of the "unusual trading" tag and use every scan since 19 Sep 2026; the other three have data only from 25 Dec 2026 on.</p>`;
   }
   box.innerHTML=h;
 }

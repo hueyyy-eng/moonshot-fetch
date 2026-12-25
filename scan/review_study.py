@@ -438,7 +438,9 @@ def warnings_block(first, extra, price):
     """the four warning tags (25 Dec 2026): tokens with the tag vs tokens checked for it and clean, from first sight.
     Unusual trading can be worked out for every past scan; the other three only since their data is collected."""
     has = {"holders": lambda t: t.get("wt10") is not None, "linked": lambda t: t.get("lnk") is not None,
-           "past": lambda t: t.get("crn") is not None, "trading": lambda t: t.get("tpw") is not None or per_wallet(t) is not None}
+           "past": lambda t: t.get("crn") is not None,
+           # the two halves of "unusual trading" are measured apart: on 25 Dec 2026 they pointed in opposite directions
+           "trades": lambda t: t.get("tpw") is not None, "small": lambda t: per_wallet(t) is not None}
     got = {k: ([], []) for k in has}
     for k, (d0, t) in list(first.items()) + list(extra.items()):
         if not t.get("px"):
@@ -446,7 +448,9 @@ def warnings_block(first, extra, price):
         later = [v for d, v in sorted(price.get(k, {}).items()) if d > d0]
         if not later or max(later) / t["px"] > MAX_SANE:
             continue
-        tags, r = warn_tags(t), {"px": t["px"], "pxMax": max(later), "pxNow": later[-1]}
+        tags = warn_tags(t) + ["trades"] * ((t.get("tpw") or 0) >= C.WARN["tpw"]) \
+            + ["small"] * ((per_wallet(t) or C.WARN["perWallet"]) < C.WARN["perWallet"])
+        r = {"px": t["px"], "pxMax": max(later), "pxNow": later[-1]}
         for g, known in has.items():
             if known(t):
                 got[g][0 if g in tags else 1].append(r)
