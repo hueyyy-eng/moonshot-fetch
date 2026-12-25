@@ -118,6 +118,8 @@
   .tablewrap{margin-top:14px; overflow-x:auto; border:1px solid var(--line); background:var(--surface)}
   table{border-collapse:collapse; width:100%; table-layout:fixed}
   th,td{text-align:right; padding:8px 6px; border-bottom:1px solid var(--line-soft); white-space:nowrap; vertical-align:middle; font-size:13.5px; overflow:hidden; text-overflow:ellipsis}
+  #review table,#howto table{table-layout:auto}
+  #review th,#review td,#howto th,#howto td{white-space:normal; overflow:visible}
   th{font:600 10.5px/1.25 "Source Sans 3",sans-serif; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); background:var(--surface-2); position:sticky; top:0; z-index:1; white-space:normal}
   th:first-child, td:first-child{text-align:left; width:15%; padding-left:11px}
   th.w-g, td.w-g{width:8.5%}
@@ -521,11 +523,11 @@
   <p id="howtoScoreNote" style="margin-top:8px"></p>
   <h3 id="scorehow">How the Score works</h3>
   <p>Every token gets a score out of 100: the sum of the points below for each trait it has when the scanner sees it. Lists are sorted by score, highest first. Hover a token's score to see which points it earned. The points were rebuilt on 25 Dec 2026, after the bad-price fix, from a back-test on 1,793 tokens seen between 19 Sep and 25 Dec 2026: a trait only keeps points if it picked winners in <strong>both</strong> halves of that period (before and after 7 Nov). Three traits from the 8 Nov version lost their points because their edge faded or was never steady: buyer share 70–90% (was 25 points), trading 10×+ its liquidity (was 10) and has an X / site (was 5 — still shown as a grey tag).</p>
-  <div class="tablewrap"><table><thead><tr><th scope="col">Trait when first seen</th><th scope="col">Points</th><th scope="col">Doubled later: with the trait / without</th></tr></thead><tbody>
-    <tr><td>24h move +100% to +300%</td><td class="num">35</td><td>20–32% / 11–17%</td></tr>
-    <tr><td>Token 1–7 days old</td><td class="num">25</td><td>20–24% / 10–17%</td></tr>
-    <tr><td>Chain Solana, BSC or Ethereum</td><td class="num">25</td><td>16–21% / 7–13%</td></tr>
-    <tr><td>Market cap $1–2m</td><td class="num">15</td><td>13–20% / 10–17%</td></tr>
+  <div class="tablewrap"><table><thead><tr><th scope="col">Trait when first seen</th><th scope="col">Points</th><th scope="col">Doubled: with it</th><th scope="col">Doubled: without</th></tr></thead><tbody>
+    <tr><td>24h move +100% to +300%</td><td class="num">35</td><td class="num">20–32%</td><td class="num">11–17%</td></tr>
+    <tr><td>Token 1–7 days old</td><td class="num">25</td><td class="num">20–24%</td><td class="num">10–17%</td></tr>
+    <tr><td>Solana, BSC, Ethereum</td><td class="num">25</td><td class="num">16–21%</td><td class="num">7–13%</td></tr>
+    <tr><td>Market cap $1–2m</td><td class="num">15</td><td class="num">13–20%</td><td class="num">10–17%</td></tr>
   </tbody></table></div>
   <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th scope="col">Score</th><th scope="col">First half: doubled</th><th scope="col">Second half: doubled</th><th scope="col">Second half: now down 50%+</th></tr></thead><tbody>
     <tr><td>0–20</td><td class="num">4%</td><td class="num">10%</td><td class="num">71%</td></tr>
@@ -4114,7 +4116,7 @@ function renderReview(){
     sc.traits.map(t=>tr([esc(t.label), t.points, `${P(t.with.hit2)} <span class="dim">(${t.with.n})</span>`, `${P(t.without.hit2)} <span class="dim">(${t.without.n})</span>`])));
   const SC=R.score_compare;
   if(SC){
-    const nm={first:"Before "+R.split, second:R.split+" to 25 Dec 2026", fresh:"<b>Fresh: first seen after the change</b>"};
+    const nm={first:"Before "+R.split, second:"Then to 25 Dec 2026", fresh:"<b>Fresh (after change)</b>"};
     const cell=x=>x.n?`${P(x.hit2)} <span class="dim">(${x.n})</span>`:"—";
     h+=`<h3>4b. Old Score or new Score?</h3>`;
     h+=tbl(["$500k–2m tokens that doubled","Old Score: 60+","New Score: 60+","Old Score: under 20","New Score: under 20"],
