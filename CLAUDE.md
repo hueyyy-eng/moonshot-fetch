@@ -43,7 +43,8 @@ If a change would break one of them, stop and ask first.
   The "Start the next quick check" step tries up to 4 times (21 Dec 2026: one failed press on 23 Nov broke the chain ~6 h).
   Solana and BSC, same code as the daily scan, then the dashboard's own rules from `scan/build_block.py`. Only the
   $500k–$2m band can be alerted.
-- It sends a Telegram message (`scan/telegram.py`) for each token that would be on **Igniting, Runners or Momentum**
+- It sends a Telegram message (`scan/telegram.py`) for each token that would be on **Igniting or Momentum** (Runners
+  removed 25 Dec 2026)
   AND scores **60+**, is not already on the dashboard's lists and was not alerted in the last 3 days (remembered in
   `.alerts/sent.json` through the workflow cache, never committed). At most 5 alerts per check.
 - **Quiet 11pm–7am SGT:** a run that lands in those hours sends nothing. Never put a sell target in an alert
@@ -115,7 +116,7 @@ If a change would break one of them, stop and ask first.
   never in a Telegram alert until a review approves it. Logged as `EARLYHIST` (list code `E`).
 - **↗ Breakouts:** a token seen in the $200k–$2m bands in the last 7 days (`breakout_watch` in `fetch/main.py`) that is
   now above $2m (band `b`), shown for **3 days** from the first scan it appears (`bko`). Logged as `BRKHIST` (code `B`).
-- The five main lists take only the $500k–$2m band (`mainband` / `mainBand`); near-misses and narrative counts too.
+- The four main lists take only the $500k–$2m band (`mainband` / `mainBand`); near-misses and narrative counts too.
   The pattern study and the older Review tables leave the new bands out so their numbers stay comparable.
 - **"second look"** tag (green): under 7 days old, seen at the previous scan, price up more than 10% since then and
   55%+ buyers (`second_look`, field `sl`).
@@ -126,12 +127,15 @@ If a change would break one of them, stop and ask first.
 
 ## Lists, score and tags (owner's review of the back-tests, 8 Nov 2026)
 
-- **Five main lists** (plus Breakouts and Early watch, above): Shortlist, Pullback, Igniting, Momentum and **» Runners** (experimental): already ran 3×+ but under
-  3 days old, buyer share 70–90%, trading 10×+ its liquidity, usual liquidity / mcap / wash / honeypot checks, unknown
-  rug data allowed (as Momentum). A token on another list stays there. Runners are logged (`RUNHIST`, list code `U`)
-  to Price tracking, the CSVs and the pattern study like the other lists. Keep it until a review decides otherwise.
-- **Score (0–100)** on every token, lists sorted highest first: buyer share 70–90% 25, age 1–7 days 20, 24h move
-  +100–300% 15, Solana/BSC/Ethereum 15, mcap $1–2m 10, turnover 10×+ 10, has X/site 5. Same rules in
+- **Four main lists** (plus Breakouts and Early watch, above): Shortlist, Pullback, Igniting and Momentum. A token on
+  another list stays there. **Runners was removed on 25 Dec 2026** (owner: 0 of its 34 picks ever doubled, −$96 per $100).
+  Its old rows (`RUNHIST`, list code `U`) stay in Price tracking, the CSVs and the studies and are still re-priced;
+  `is_run` stays in the code only for the Review tab's back-test (block 5).
+- **Under $100 traded per wallet in 24h blocks every list** (owner, 25 Dec 2026): part of the "not wash-like" gate
+  (`_lowpw`, limit `WARN["perWallet"]`), shown as a red "unusual trading" chip. Back-test: 4% of these doubled vs 15%.
+- **Score (0–100)** on every token, lists sorted highest first. Rebuilt 25 Dec 2026 (owner, on cleaned prices): 24h move
+  +100–300% 35, age 1–7 days 25, Solana/BSC/Ethereum 25, mcap $1–2m 15. Buyer share 70–90% (was 25), turnover 10×+
+  (was 10) and has X/site (was 5) lost their points — no steady edge in both halves. Same rules in
   `scan/build_block.py` (`score`) and `site/page.html` (`score`); the points table and back-test results are shown
   under "How the Score works" in the How to use tab. Change the points only after a review, in both places.
 - **"Has an X or a site" is a warning, not a gate** (`SOFT_GATES`): it is still shown, with a grey "no X / site" tag,
@@ -152,10 +156,10 @@ If a change would break one of them, stop and ask first.
 
 ## Warning tags (owner, 25 Dec 2026)
 
-- Four orange tags, **shown and measured only**: no list, Score, sort order or Telegram alert may read them until a review approves it.
+- Three orange tags, **shown and measured only**: no list, Score, sort order or Telegram alert may read them until a review approves it.
   **few big holders** (top 10 wallets 40%+, pools/burned left out), **linked wallets** (one RugCheck group linked to 20%+ of the
-  coins; Solana), **creator's past coins failed** (3+ other coins, all under $10k; Solana), **unusual trading** (under $100
-  traded per wallet in 24h).
+  coins; Solana), **creator's past coins failed** (3+ other coins, all under $10k; Solana). A fourth, **unusual trading**
+  (under $100 traded per wallet in 24h), was promoted the same day into the "not wash-like" gate — it now blocks lists.
 - Data: `wallet_checks` in `fetch/safety.py` (one RugCheck full report per Solana token, daily scan only) and the holder lists
   already read from GoPlus / Blockscout. Fields `wt10`, `lnk`, `crn`, `crf`. **Never write Solana holder data into `t10`**: the safety
   gate reads `t10`, so that would change the lists. No data = no tag.

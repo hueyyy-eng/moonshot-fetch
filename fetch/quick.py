@@ -5,7 +5,7 @@
 Every 2 hours from 7am to 9pm SGT (.github/workflows/quick.yml) it searches Solana and BSC, with the same code as the
 daily scan (discovery, candles / buyers, rug checks), applies the dashboard's own rules (scan/build_block.py) and
 sends a Telegram message for each token that:
-  - would be on Igniting, Runners or Momentum, AND
+  - would be on Igniting or Momentum, AND (Runners removed 25 Dec 2026)
   - scores 60 or more, AND
   - is not already on the dashboard's lists and has not been alerted in the last 3 days.
 Quiet 11pm-7am SGT: a run that GitHub starts late inside those hours sends nothing (--force overrides, for tests).
@@ -35,7 +35,7 @@ from .common import Http, Status, now_utc, SGT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "scan"))
-from build_block import evaluate, is_ign, is_run, is_mom  # noqa: E402
+from build_block import evaluate, is_ign, is_mom  # noqa: E402
 import telegram  # noqa: E402
 
 BUDGET_MIN = 32                     # stop making calls after 32 minutes; one chain normally takes about 10
@@ -55,7 +55,7 @@ QUIET_FROM, QUIET_TO = 23, 7        # SGT hours: no alerts from 11pm to 7am
 REMEMBER_DAYS = 3
 STATE = os.path.join(".alerts", "sent.json")
 PAGE = "https://hueyyy-eng.github.io/moonshot-fetch/site/page.html"
-LIST_NAME = {"I": "▲ Igniting", "U": "» Runners", "M": "⚡ Momentum"}
+LIST_NAME = {"I": "▲ Igniting", "M": "⚡ Momentum"}
 CHAIN_NAME = {"solana": "Solana", "bsc": "BSC"}
 
 
@@ -74,8 +74,6 @@ def which_list(t: dict) -> str | None:
         return "I"
     if is_mom(t):
         return "M"
-    if is_run(t):
-        return "U"
     return None
 
 
