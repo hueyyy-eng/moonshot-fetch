@@ -68,6 +68,13 @@ def main() -> int:
             ru = syms("#runBody")
             wantu = [t["sym"] for t in summary["runners"]]
             check("runners on page == builder", sorted(ru) == sorted(wantu), f"page {ru} vs builder {wantu}")
+        # warning tags: the page and the builder must agree, token by token
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from build_block import warn_tags
+        got = pg.evaluate("TOKENS.map(t=>[t, warnTags(t)])")
+        bad_w = [t["sym"] for t, w in got if w != warn_tags(t)]
+        shown = pg.evaluate("document.querySelectorAll('[data-warn]').length")
+        check("warning tags on page == builder", not bad_w, f"{bad_w[:5]} · {sum(bool(w) for _, w in got)} of {len(got)} tokens tagged, {shown} chips drawn")
         for key, sel in (("early", "#earlyBody"), ("breakouts", "#brkBody")):
             if key in summary:
                 got = syms(sel)

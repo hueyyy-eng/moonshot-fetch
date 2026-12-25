@@ -1,0 +1,54 @@
+name: TEMP rehearsal of the warning tags (publishes nothing, removed after)
+on:
+  push:
+    branches: [claude/funny-goodall-y0z745]
+    paths: [.github/workflows/zz-live.yml]
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11"}
+      - run: pip install -q -r requirements.txt playwright && python -m playwright install --with-deps chromium >/dev/null
+      - run: |
+          python - <<'PY'
+          import json, time, glob, os
+          from fetch import safety
+          from fetch.common import Http, Status
+          h, st = Http(budget_s=700), Status(); h.pace("api.rugcheck.xyz", 40); h.pace("api.gopluslabs.io", 25)
+          s = json.load(open("latest/scan.json")); T = s["TOKENS"]; t0 = time.time()
+          keep = {id(t): dict(t) for t in T}
+          safety.wallet_checks(h, st, T); print("RES solana min", round((time.time() - t0) / 60, 1), st.as_dict()["sources"])
+          for t in T:
+              if t["c"] in safety.GOPLUS_IDS and t["c"] != "robinhood":
+                  x = dict(c=t["c"], pa=t["pa"], ta=t["ta"], sym=t["sym"])
+                  try: safety.goplus(h, x, safety.GOPLUS_IDS[t["c"]])
+                  except Exception: continue
+                  if "wt10" in x: t["wt10"] = x["wt10"]; print("RES gp", t["c"], t["sym"], "raw", x.get("t10"), "tag", x["wt10"])
+              elif t["c"] == "robinhood" and t.get("t10") is not None: t["wt10"] = t["t10"]
+          new = {"wt10", "lnk", "crn", "crf"}
+          print("RES only new fields touched", all({k: v for k, v in t.items() if k not in new} == keep[id(t)] for t in T))
+          json.dump(s, open("latest/scan.json", "w"))
+          d = sorted((os.path.dirname(p) for p in glob.glob("snapshots/*/scan.json")), key=lambda d: (d[10:20], d.endswith("-pm")))[-1]
+          json.dump(s, open(d + "/scan.json", "w"))
+          import sys; sys.path.insert(0, "scan")
+          from build_block import warn_tags, per_wallet
+          for t in T:
+              w = warn_tags(t)
+              if w or t["c"] == "solana": print("RES", t["c"], t["sym"], t.get("band"), w, {k: t.get(k) for k in ("wt10", "lnk", "crn", "crf", "tpw")}, round(per_wallet(t) or 0))
+          PY
+          NOW=$(python -c "import json;print(json.load(open('latest/status.json'))['generated_at_sgt'])")
+          git stash list >/dev/null; mkdir base && git show HEAD:latest/scan.json > base/scan.json
+          for v in base latest; do python scan/build_block.py --page site/page.html --scan $v/scan.json --status latest/status.json --out out_$v/ --now "$NOW" --allow-unclassified >/dev/null 2>&1; echo "RES build $v $?"; done
+          python - <<'PY'
+          import json
+          a, b = [json.load(open(f"out_{v}/summary.json")) for v in ("base", "latest")]
+          print("RES lists identical with and without tag data:", all(a.get(k) == b.get(k) for k in ("shortlist", "pullback", "igniting", "momentum", "runners", "early", "breakouts")))
+          PY
+          cp out_latest/page_new.html site/page.html
+          python scan/review_study.py . site/page.html | sed 's/^/RES /'
+          python -c "import json;[print('RES', k, v) for k, v in json.load(open('site/review.json'))['warnings'].items()]"
+          python scan/verify_page.py site/page.html out_latest/summary.json | grep -E "FAIL|PASS|warning tags" | sed 's/^/RES /'

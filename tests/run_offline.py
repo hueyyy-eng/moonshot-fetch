@@ -117,6 +117,17 @@ assert runner["_ran"] and is_run(runner), "already ran, half a day old, 80% buye
 from build_block import is_mom
 mom_too = dict(runner, age=1.5); evaluate(mom_too); assert is_mom(mom_too) and not is_run(mom_too), "a Momentum token stays in Momentum"
 old = dict(runner, age=5.0); evaluate(old); assert not is_run(old), "Runners are under 3 days old"
+# 25 Dec 2026: warning tags - shown and measured, never used by a list, the score or the safety gate
+from build_block import warn_tags as _wt
+from fetch.safety import wallet_facts as _wf
+warned = dict(good, wt10=60, lnk=50, crn=8, crf=8, tpw=9); evaluate(warned)
+assert _wt(warned) == ["holders", "linked", "past", "trading"] and _wt(good) == _wt(dict(good, crn=4, crf=2, lnk=19.9, wt10=39.9)), _wt(good)
+assert is_short(warned) and warned["_score"] == good["_score"] and warned["_g"] == good["_g"], "a warning tag changes nothing else"
+_r2 = dict(ta="T", pa="P"); _wf(_r2, {"token": {"supply": 100}, "graphInsidersDetected": 2, "insiderNetworks": [{"tokenAmount": 177}]})
+assert "lnk" not in _r2 and "wt10" not in _r2 and "crn" not in _r2, ("nonsense or missing figures give no tag", _r2)
+_jc = next(t for t in out["TOKENS"] if t["c"] == "solana")
+assert (_jc["wt10"], _jc["lnk"], _jc["crn"], _jc["crf"]) == (41.0, 25.0, 3, 3) and "t10" not in _jc, _jc
+assert status["sources"]["wallet_tags"]["state"] == "ok", status["sources"]["wallet_tags"]
 # Review tab maths (scan/review_study.py): exit rules on a $1 position, scan by scan
 from review_study import run_exit, r_owner, r_recommended, with_stop
 assert abs(run_exit([2.0, 4.0], r_recommended(False)) - 3.0) < 1e-9, "half at 2x ($1) + half at 4x ($2)"

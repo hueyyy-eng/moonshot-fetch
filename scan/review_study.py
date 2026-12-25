@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from pattern_study import js_const  # noqa: E402
 from price_clean import add_scan, clean_all  # noqa: E402
-from build_block import evaluate, is_short, is_pull, is_ign, is_mom, is_run, crowded, C  # noqa: E402
+from build_block import evaluate, is_short, is_pull, is_ign, is_mom, is_run, crowded, warn_tags, per_wallet, C  # noqa: E402
 
 SGT = timezone(timedelta(hours=8))
 START, END = "/*REVIEW-START*/", "/*REVIEW-END*/"
@@ -434,6 +434,25 @@ def wider_block(snaps, extra, first, price, root):
             "per_scan": round(st.mean(per_scan), 1) if per_scan else None}
 
 
+def warnings_block(first, extra, price):
+    """the four warning tags (25 Dec 2026): tokens with the tag vs tokens checked for it and clean, from first sight.
+    Unusual trading can be worked out for every past scan; the other three only since their data is collected."""
+    has = {"holders": lambda t: t.get("wt10") is not None, "linked": lambda t: t.get("lnk") is not None,
+           "past": lambda t: t.get("crn") is not None, "trading": lambda t: t.get("tpw") is not None or per_wallet(t) is not None}
+    got = {k: ([], []) for k in has}
+    for k, (d0, t) in list(first.items()) + list(extra.items()):
+        if not t.get("px"):
+            continue
+        later = [v for d, v in sorted(price.get(k, {}).items()) if d > d0]
+        if not later or max(later) / t["px"] > MAX_SANE:
+            continue
+        tags, r = warn_tags(t), {"px": t["px"], "pxMax": max(later), "pxNow": later[-1]}
+        for g, known in has.items():
+            if known(t):
+                got[g][0 if g in tags else 1].append(r)
+    return {g: {"tagged": tier_rates(a), "clean": tier_rates(b)} for g, (a, b) in got.items()}
+
+
 def headline(review: dict) -> dict:
     """the few numbers kept at each review, to show what changed since"""
     return {"lists": {x["l"]: {"n": x["n"], "hit2": x["hit2"], "down50": x["down50"],
@@ -444,7 +463,8 @@ def headline(review: dict) -> dict:
             "tiers": {x["tier"]: x["hit2"] for x in (review.get("tiers") or {}).get("quick", [])},
             "breakouts": (review.get("breakouts") or {}).get("hit2"),
             "second_look": ((review.get("second_look") or {}).get("tagged") or {}).get("hit2"),
-            "wider": ((review.get("wider") or {}).get("wider_only") or {}).get("hit2")}
+            "wider": ((review.get("wider") or {}).get("wider_only") or {}).get("hit2"),
+            "warnings": {k: v["tagged"]["down50"] for k, v in (review.get("warnings") or {}).items()}}
 
 
 def study(root: str, page: str, watch_rows=None) -> dict:
@@ -461,7 +481,8 @@ def study(root: str, page: str, watch_rows=None) -> dict:
             "runners": runners_block(rows, split), "social": social_block(rows), "robinhood": robinhood_block(rows),
             "asset": asset_block(rows), "tiers": tiers_block(watch_rows or [], price, extra),
             "breakouts": breakouts_block(extra, price), "second_look": second_look_block(snaps, recs, price),
-            "wider": wider_block(snaps, extra, first, price, root), "hits": hits}
+            "wider": wider_block(snaps, extra, first, price, root), "warnings": warnings_block(first, extra, price),
+            "hits": hits}
 
 
 def keep_history(path: str, review: dict) -> list:

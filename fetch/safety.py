@@ -122,6 +122,12 @@ def goplus(http: Http, row: dict, cid: str) -> bool:
     if holders:
         top = sorted((float(h.get("percent") or 0) for h in holders), reverse=True)[:10]
         row["t10"] = r1(sum(top) * 100)
+        # for the "few big holders" warning tag only: pools, burned, locked and other contract wallets left out
+        pa = (row.get("pa") or "").lower()
+        own = [float(h.get("percent") or 0) for h in holders
+               if str(h.get("is_contract")) != "1" and str(h.get("is_locked")) != "1"
+               and (h.get("address") or "").lower() not in DEAD | {pa} and not POOL_NAME_RE.search(h.get("tag") or "")]
+        row["wt10"] = r1(sum(sorted(own, reverse=True)[:10]) * 100)
     lp = d.get("lp_holders") or []
     if lp:
         locked = sum(float(h.get("percent") or 0) for h in lp if str(h.get("is_locked")) == "1" or (h.get("address") or "").lower() in DEAD)
@@ -203,7 +209,7 @@ def explorer(http: Http, row: dict, key: str) -> None:
             counted.append(share or 0.0)
             cN += int(is_contract)
     if supply and items:
-        row["t10"] = r1(sum(counted))
+        row["t10"] = row["wt10"] = r1(sum(counted))
         row["t1"] = r1(max(counted)) if counted else None
         row["pool"] = r1(pool_share)
         row["cN"] = cN
@@ -231,6 +237,53 @@ def explorer(http: Http, row: dict, key: str) -> None:
         if any(any(n.startswith(t) for t in TB_FUNCS) for n in fnames):
             row["tb"] = 1
     row["sec"] = "explorer" if ver else "nodata"
+
+
+# ---------------------------------------------------------------- warning tags (owner, 25 Dec 2026)
+def wallet_facts(row: dict, j: dict) -> None:
+    """Solana: facts for the warning tags from RugCheck's full report. Saved under their own names (wt10, lnk, crn, crf)
+    and never read by the safety gate, so they cannot change a list, the score or an alert."""
+    known = {str(k).lower(): ((v or {}).get("type") or "").upper() for k, v in (j.get("knownAccounts") or {}).items()}
+    pools = {k for k, v in known.items() if v in ("AMM", "LOCKER")} | {(row.get("pa") or "").lower()} | DEAD_SOL
+    top = [float(h.get("pct") or 0) for h in j.get("topHolders") or []
+           if not {str(h.get("address")).lower(), str(h.get("owner")).lower()} & pools]
+    if j.get("topHolders"):
+        share = sum(sorted(top, reverse=True)[:10])
+        if share <= 100:
+            row["wt10"] = r1(share)
+    supply = float((j.get("token") or {}).get("supply") or 0)
+    if supply > 0 and j.get("graphInsidersDetected") is not None:
+        groups = [100 * float(n.get("tokenAmount") or 0) / supply for n in j.get("insiderNetworks") or []]
+        if not groups or max(groups) <= 100:            # above 100% of the supply the source's figures are nonsense
+            row["lnk"] = r1(max(groups, default=0))
+    if j.get("creator"):
+        others = [c for c in j.get("creatorTokens") or [] if str(c.get("mint")).lower() != row["ta"].lower()]
+        row["crn"] = len(others)
+        row["crf"] = sum(1 for c in others if c.get("marketCap") is not None and float(c["marketCap"]) < 10_000)
+
+
+DEAD_SOL = {"1nc1nerator11111111111111111111111111111111"}
+
+
+def wallet_checks(http: Http, st: Status, tokens: list[dict]) -> None:
+    """one extra RugCheck call per Solana token, after every real safety check is done; a failure only means no tag"""
+    sol = [t for t in tokens if t["c"] == "solana"]
+    ok = 0
+    for t in sol:
+        if http.out_of_time():
+            break
+        try:
+            j = http.get(f"{RUGCHECK}/tokens/{t['ta']}/report", retries=1)
+            if j:
+                wallet_facts(t, j)
+                ok += 1
+        except Exception as e:  # noqa: BLE001
+            log.warning("wallet facts %s: %s", t["sym"], str(e)[:80])
+    have = {k: sum(1 for t in tokens if t.get(k) is not None) for k in ("wt10", "lnk", "crn")}
+    if ok >= len(sol) * 0.5:
+        st.ok("wallet_tags", solana=len(sol), read=ok, **have)
+    else:
+        st.partial("wallet_tags", f"{ok}/{len(sol)} read", solana=len(sol), read=ok, **have)
 
 
 # ---------------------------------------------------------------- orchestration

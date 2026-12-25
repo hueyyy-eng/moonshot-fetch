@@ -515,7 +515,7 @@
     <li><strong>Check the date at the top.</strong> Make sure you are looking at today's scan (GitHub sometimes starts it hours late).</li>
     <li><strong>Liquidity flow (step 1):</strong> which chains are "hot". Tokens are searched on hot chains, the 6 core chains (including Elysium), and the 3 chains with the biggest 7-day net inflow (tagged <span class="chip">top inflow</span>).</li>
     <li><strong>Read the five lists:</strong> ★ Shortlist (passed every check), ◆ Pullback watch (ran, dipped, buyers still there), ▲ Igniting (moving right now — act fast or skip), ⚡ Momentum (experimental, very new tokens), » Runners (experimental, brand-new tokens still running). Two more below them: ↗ Breakouts (tokens that just grew past $2m, shown for 3 days) and ◌ Early watch (experimental, smaller $200k–$500k tokens). A green <span class="chip">second look</span> tag marks a young token whose price kept rising since the previous scan with buyers still in charge. Within each list, start from the highest <strong>Score</strong>; grey "tracks an asset" tokens sit at the bottom.</li>
-    <li><strong>For any token you like, check it yourself:</strong> hover the gate bars and safety pill to see why it passed, note its type tag, then use <a href="#s4">Narrative</a> to see whether real people on X are talking about it.</li>
+    <li><strong>For any token you like, check it yourself:</strong> read any orange warning tags (few big holders, linked wallets, creator's past coins failed, unusual trading; hover them for the numbers), hover the gate bars and safety pill to see why it passed, note its type tag, then use <a href="#s4">Narrative</a> to see whether real people on X are talking about it.</li>
     <li><strong>Size it with the <a href="#playbook">Playbook</a>:</strong> pot A (safest) gets the biggest share, then B, then C; pot C only in easy markets.</li>
     <li><strong>Decide your exit before you buy</strong> — a price to take profit and a price to cut the loss. The scoreboard below shows why.</li>
     <li><strong>Once a week, look at the scoreboard</strong> (<a href="#track">Track record</a>, <a href="#prices">Price tracking</a>, <a href="#patterns">Pattern study</a>) to see whether the picks are earning their keep.</li>
@@ -3066,7 +3066,7 @@ const SECTION_TIPS={
   shortlist:"WHAT: tokens that passed every one of the 9 checks (size, liquidity, real trading, more buyers than sellers, not collapsing, has not already run, no wash trading, rug checks, has an X or website).\nHOW TO USE: your cleanest research candidates. Open each one, check the safety pill and its X activity before buying anything.",
   pullback:"WHAT: tokens that already ran 3x or more, fell back 40-70%, and still have buyers and volume.\nHOW TO USE: the 'second chance' entry, after the first spike has cooled. They are tagged 'already ran' on purpose. Riskier than the Shortlist; decide your exit first.",
   ignite:"WHAT: tokens moving right now: volume in the last 6 hours well above the day's pace, price up but not yet blown out.\nHOW TO USE: the most time-sensitive list. Check the scan time at the top: if the scan ran late, the move may already be over.",
-  review:"WHAT: every back-test from the 8 Nov 2026 review (plus, from 11 Nov 2026, the Micro / Early watch tiers, Breakouts, the Second look tag and the wider search) — list results by exit rule, how fast winners moved, what winners looked like, and whether the Score, Runners, X/site warning, Robinhood and 'tracks an asset' rules still hold — recalculated at every scan.\nHOW TO USE: open it at the review every other Sunday. Numbers in brackets show the last review. Change a rule only when the change holds up on both halves of the history.",
+  review:"WHAT: every back-test from the 8 Nov 2026 review (plus, from 11 Nov 2026, the Micro / Early watch tiers, Breakouts, the Second look tag and the wider search, and from 25 Dec 2026 the four warning tags) — list results by exit rule, how fast winners moved, what winners looked like, and whether the Score, Runners, X/site warning, Robinhood and 'tracks an asset' rules still hold — recalculated at every scan.\nHOW TO USE: open it at the review every other Sunday. Numbers in brackets show the last review. Change a rule only when the change holds up on both halves of the history.",
   momentum:"WHAT: experimental. Very new tokens (1-3 days old) on Solana, BSC, Robinhood Chain or Elysium with steady buyers.\nHOW TO USE: highest risk on the page. Small amounts only; most of these have gone to zero in the track record.",
   breakouts:"WHAT: tokens the scanner saw at $200k–$2m in the last 7 days that have now grown past $2m, shown for 3 days (added 11 Nov 2026). In the back-test about 1 in 5 doubled again from that point, and 2 in 3 ended down 50% or more.\nHOW TO USE: a second chance to follow a token that is already working. Check the buyers bar and the 6h move: a breakout that is still being bought is worth a look, one that is fading is not. Logged to Price tracking under ↗.",
   early:"WHAT: experimental (11 Nov 2026). Smaller tokens, $200k–$500k, on the core chains, at least 1 day old and passing the basic checks (buyers, liquidity, not collapsing, no wash trading, no failed rug check).\nHOW TO USE: earlier and riskier than the main lists. Small amounts only. Not sent to Telegram; the Review tab shows whether this tier earns its place, and it is judged at the 22 Nov and 6 Dec reviews.",
@@ -3209,6 +3209,25 @@ function score(t){
 }
 const scoreTip=t=>"Score "+t._score+"/100.\n"+SCORE.map(x=>(t._sparts.indexOf(x[0])>=0?"+"+x[2]:" 0")+"  "+x[1]).join("\n")
   +"\nIn the back-test, tokens scoring 60+ doubled about 30% of the time; under 20, about 3–4%. A higher score is not a safer hold.";
+// Warning tags (owner, 25 Dec 2026): shown and measured only. No list, score, sort order or alert reads them.
+const WARN={holders:40, linked:20, past:3, tpw:6, perWallet:100};
+const perWallet=t=>{const n=(t.ub||0)+(t.us||0); return n&&t.v24 ? t.v24*1000/n : null;};
+function warnTags(t){
+  const w=[], pw=perWallet(t);
+  if((t.wt10||0)>=WARN.holders) w.push("holders");
+  if((t.lnk||0)>=WARN.linked) w.push("linked");
+  if((t.crn||0)>=WARN.past && t.crf===t.crn) w.push("past");
+  if((t.tpw||0)>=WARN.tpw || (pw!=null && pw<WARN.perWallet)) w.push("trading");
+  return w;
+}
+const WARN_NAME={holders:"few big holders", linked:"linked wallets", past:"creator's past coins failed", trading:"unusual trading"};
+function warnTip(k,t){
+  const pw=perWallet(t), end=" A warning only: it does not change the lists or the Score.";
+  if(k==="holders") return "The 10 biggest wallets hold "+t.wt10+"% of all coins (pools and burned coins not counted). If a few of them sell, the price can collapse."+end;
+  if(k==="linked") return "RugCheck found a group of wallets that passed this coin between each other, linked to "+t.lnk+"% of all coins. They may belong to one person who can sell together. An estimate, not proof."+end;
+  if(k==="past") return "The same creator launched "+t.crn+" other coins and every one is now worth under $10k."+end;
+  return "Trading looks unusual: "+(t.tpw==null?"?":t.tpw)+" trades and $"+(pw==null?"?":Math.round(pw).toLocaleString())+" traded per wallet in 24h. "+WARN.tpw+"+ trades per wallet, or under $"+WARN.perWallet+" per wallet, can mean bots making a coin look busy."+end;
+}
 function derive(t){
   const runOk = t.run!=null && t.run>0;                       // run===0 means the candle low was unusable
   t._runOk = runOk;
@@ -3628,6 +3647,7 @@ function tokRow(t, dimIfFail){
   if(t._wash) tags.push(`<span class="chip bad" data-tip="Turnover ${t.turn}× on ${t.tpw==null?"?":t.tpw} trades per wallet — wash-trading pattern">wash?</span>`);
   if(t._honey) tags.push('<span class="chip bad" data-tip="A simulated buy-then-sell failed: you could not sell">honeypot</span>');
   if(t._unchk) tags.push('<span class="chip bad" data-tip="No rug-check service covers this chain yet, so holder concentration, mint authority and a test sell were NOT checked. It is on the list without that check, on purpose. Check the contract yourself and use small amounts.">no rug check</span>');
+  warnTags(t).forEach(k=>tags.push(`<span class="chip warn" data-warn="${k}" data-tip="${esc(warnTip(k,t))}">${esc(WARN_NAME[k])}</span>`));
   if(t._calm) tags.push('<span class="chip" data-tip="Price stayed within about 15% over the last 7 days while trading: it tracks something (a stock, a wrapped coin, a stable-like token) rather than speculating. In the back-test none of these ever doubled, so they are moved to the bottom of every list.">tracks an asset</span>');
   if(t._g && t._g.social===false) tags.push('<span class="chip" data-tip="No X account or website listed. A warning only (since 8 Nov 2026): in the back-test, tokens that failed only this check did better than the Shortlist.">no X / site</span>');
   if(t.sl) tags.push('<span class="chip" style="border-color:var(--pos,#2e7d32);color:var(--pos,#2e7d32)" data-tip="Second look: under 7 days old, seen at the previous scan too, price up more than 10% since then and 55%+ buyers. In the back-test 22% of these doubled, vs 9% of all tokens seen twice (price flat at the second look: 5%).">second look</span>');
@@ -4165,6 +4185,15 @@ function renderReview(){
       rt("Found by the usual search",WD.rest)]);
     h+=`<p class="note">${WD.per_scan==null?"No scan with the wider search yet.":`On average ${WD.per_scan} extra tokens per scan came only from the wider search (${WD.scans} scans).`} It costs about 3 extra calls per chain. Keep it if those extra tokens do at least as well as the rest.</p>`;
   }
+  const WG=R.warnings;
+  if(WG){
+    h+=`<h3>13. Warning tags — do tagged tokens really do worse?</h3>`;
+    h+=tbl(["Every token, from the scan it was first seen","Tokens","Reached 2×","5× / 10×","Now down 50%+","Went to ~zero"],
+      ["holders","linked","past","trading"].filter(k=>WG[k]).flatMap(k=>[
+        rt("⚠ "+WARN_NAME[k],WG[k].tagged).replace(P(WG[k].tagged.down50),P(WG[k].tagged.down50)+was(x=>x.warnings&&x.warnings[k],P)),
+        rt("Checked, no "+WARN_NAME[k]+" tag",WG[k].clean)]));
+    h+=`<p class="note">A tag is worth trusting only if its row does clearly worse than the row under it, on 30+ tokens. "Unusual trading" uses every scan since 19 Sep 2026; the other three have data only from 25 Dec 2026 on.</p>`;
+  }
   box.innerHTML=h;
 }
 
@@ -4337,6 +4366,10 @@ const TAGS=[
   ["heating N×","Volume in the last 6 hours is running N times the 24-hour average pace. Above "+IGN.accel+"× puts a token on the Igniting list if it also passes everything else."],
   ["boosted","Someone paid DexScreener for placement. Neither good nor bad; just paid."],
   ["no rug check","Elysium only: no rug-check service covers the chain yet, so the token reached the list without that check, on purpose (owner, 8 Nov 2026). Check the contract yourself."],
+  ["few big holders","The 10 biggest wallets hold "+WARN.holders+"%+ of all coins, pools and burned coins not counted. Needs holder data, which some tokens do not have. Warning only (added 25 Dec 2026): no effect on lists or Score."],
+  ["linked wallets","Solana only. RugCheck found one group of wallets that passed the coin between each other, linked to "+WARN.linked+"%+ of all coins. An estimate, not proof of one owner. Warning only."],
+  ["creator's past coins failed","Solana only. The same creator launched "+WARN.past+" or more other coins and every one is now under $10k. Warning only."],
+  ["unusual trading",WARN.tpw+"+ trades per wallet, or under $"+WARN.perWallet+" traded per wallet, in 24h. Can mean bots making a coin look busy. Milder than 'wash?', which does block lists. Warning only."],
   ["tracks an asset","Price stayed within about 15% over 7 days while trading (stocks, wrapped coins, stable-like tokens). None of these doubled in the back-test, so they sit at the bottom of every list."],
   ["no X / site","No X account or website listed. A warning only since 8 Nov 2026: tokens that failed only this check did better than the Shortlist in the back-test."],
   ["second look","Under 7 days old, seen at the previous scan too, price up more than 10% since then and 55%+ buyers (added 11 Nov 2026). In the back-test 22% of these doubled, vs 9% of all tokens seen twice."],
