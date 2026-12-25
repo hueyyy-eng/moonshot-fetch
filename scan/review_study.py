@@ -10,6 +10,7 @@ IGNHIST, MOMHIST, RUNHIST, REJECTS), then works out, from scratch:
   timing    how many days after appearing on a list a token reached 2x / 5x / 10x, and how old it was then
   winners   what fast spikes (2x within 3 days) and slow climbers (later) looked like when first seen
   score     2x rates by score band, on the two halves of the history (rules set on the first, checked on the second)
+  score_compare  the 8 Nov Score against the 25 Dec one, incl. only tokens first seen after the new points were set
   runners   the Runners rule on all history, by half
   social    tokens that failed only "Has an X or a site"
   robinhood possible extra bars for Robinhood Chain (kept / dropped winners)
@@ -33,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from pattern_study import js_const  # noqa: E402
 from price_clean import add_scan, clean_all  # noqa: E402
-from build_block import evaluate, is_short, is_pull, is_ign, is_mom, is_run, crowded, warn_tags, per_wallet, C  # noqa: E402
+from build_block import evaluate, is_short, is_pull, is_ign, is_mom, is_run, crowded, mainband, warn_tags, per_wallet, C  # noqa: E402
 
 SGT = timezone(timedelta(hours=8))
 START, END = "/*REVIEW-START*/", "/*REVIEW-END*/"
@@ -42,6 +43,7 @@ SPIKE = 50.0              # exit tests leave out seconds-long spikes no one coul
 REVIEW_ANCHOR = date(2026, 11, 8)
 LISTS = [("S", "★ Shortlist"), ("P", "◆ Pullback"), ("I", "▲ Igniting"), ("M", "⚡ Momentum"), ("U", "» Runners"),
          ("E", "◌ Early watch"), ("B", "↗ Breakouts"), ("R", "✕ Near-misses")]
+NEW_SCORE_FROM = "2026-12-25-pm"   # first scan after the Score was rebuilt: only tokens from here on test it fairly
 NEW_BANDS = ("e", "b", "x")   # added 11 Nov 2026; kept out of the older studies so their numbers stay comparable
 
 
@@ -250,6 +252,30 @@ def score_block(rows, split):
         traits.append({"key": key, "label": label, "points": pts, "with": rates(w), "without": rates(wo)})
     return {"bands": bands, "top20": rates(bs[:n5]) if n5 else None, "bottom20": rates(bs[-n5:]) if n5 else None,
             "traits": traits}
+
+
+def old_score(t: dict) -> int:
+    """the 8 Nov 2026 Score, kept only to compare it with the current one"""
+    u, a, c24, mc = t.get("ubr"), t.get("age"), t.get("c24"), t.get("mc")
+    return (25 * (u is not None and 0.70 <= u < 0.90) + 20 * (a is not None and 1 <= a < 7)
+            + 15 * (c24 is not None and 100 <= c24 < 300) + 15 * (t.get("c") in ("solana", "bsc", "ethereum"))
+            + 10 * (mc is not None and 1000 <= mc < 2000) + 10 * ((t.get("turn") or 0) >= 10)
+            + 5 * bool(t.get("tw") or t.get("web")))
+
+
+def score_compare_block(rows, split):
+    """old and new Score side by side, $500k-2m tokens: share that doubled at 60+ and under 20, per period"""
+    rows = [r for r in rows if mainband(r["t"])]
+    periods = (("first", lambda d: d[:10] < split), ("second", lambda d: d[:10] >= split and d < NEW_SCORE_FROM),
+               ("fresh", lambda d: d >= NEW_SCORE_FROM))
+    out = {"from": NEW_SCORE_FROM[:10], "periods": []}
+    for key, inside in periods:
+        sel = [r for r in rows if inside(r["d0"])]
+        p = {"key": key, "n": len(sel)}
+        for name, f in (("old", lambda r: old_score(r["t"])), ("new", lambda r: r["x"]["_score"])):
+            p[name] = {"high": rates([r for r in sel if f(r) >= 60]), "low": rates([r for r in sel if f(r) < 20])}
+        out["periods"].append(p)
+    return out
 
 
 def runners_block(rows, split):
@@ -479,6 +505,7 @@ def study(root: str, page: str, watch_rows=None) -> dict:
     return {"generated": now.strftime("%Y-%m-%d %H:%M SGT"), "first_day": snaps[0][:10] if snaps else None,
             "last_day": snaps[-1] if snaps else None, "tokens": len(rows), "split": split,
             "lists": lists, "timing": timing, "winners": winners_block(rows), "score": score_block(rows, split),
+            "score_compare": score_compare_block(rows, split),
             "runners": runners_block(rows, split), "social": social_block(rows), "robinhood": robinhood_block(rows),
             "asset": asset_block(rows), "tiers": tiers_block(watch_rows or [], price, extra),
             "breakouts": breakouts_block(extra, price), "second_look": second_look_block(snaps, recs, price),

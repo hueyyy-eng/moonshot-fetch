@@ -136,7 +136,11 @@ _jc = next(t for t in out["TOKENS"] if t["c"] == "solana")
 assert (_jc["wt10"], _jc["lnk"], _jc["crn"], _jc["crf"]) == (41.0, 25.0, 3, 3) and "t10" not in _jc, _jc
 assert status["sources"]["wallet_tags"]["state"] == "ok", status["sources"]["wallet_tags"]
 # Review tab maths (scan/review_study.py): exit rules on a $1 position, scan by scan
-from review_study import run_exit, r_owner, r_recommended, with_stop
+from review_study import run_exit, r_owner, r_recommended, with_stop, old_score, score_compare_block
+_sr = lambda d, pk, **k: {"d0": d, "t": dict(c="solana", age=2, c24=150, mc=1200, **k), "x": {"_score": 100}, "pk": pk, "now": 1}
+assert old_score(_sr("", 1, ubr=0.8, turn=12, tw="x")["t"]) == 100 and old_score({}) == 0
+_sc = score_compare_block([_sr("2026-10-01", 3), _sr("2026-12-25", 1), _sr("2026-12-25-pm", 2), _sr("2026-12-26", 1), _sr("2026-12-26", 9, band="l")], "2026-11-07")
+assert [(p["key"], p["n"], p["new"]["high"]["hit2"]) for p in _sc["periods"]] == [("first", 1, 100.0), ("second", 1, 0.0), ("fresh", 2, 50.0)], _sc
 assert abs(run_exit([2.0, 4.0], r_recommended(False)) - 3.0) < 1e-9, "half at 2x ($1) + half at 4x ($2)"
 assert abs(run_exit([2.0, 3.0], r_owner) - 2.5) < 1e-9, "half at 2x, 25% of the rest at 3x, rest held at 3x"
 assert abs(run_exit([0.4, 3.0], with_stop(r_owner)) - 0.4) < 1e-9, "stop-loss sells everything at -60%"
