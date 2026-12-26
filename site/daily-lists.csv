@@ -2086,3 +2086,24 @@ scan_date,list,symbol,chain,mcap_k,narrative,run_x_off_7d_low,pct_below_high,vol
 2026-12-25,breakouts,PEPIUS,ethereum,2935.0,Unclassified,,,0.96,317.0,0.96,goplus,https://dexscreener.com/ethereum/0x8a3cced7cac6bd9116fb43158459ab31b6ad55cacb430533db072f92770cc1ca,daily scan
 2026-12-25,breakouts,SOLC,solana,2277.6,Unclassified,288.46,57.32,0.5,-4.49,4.0,rugcheck,https://dexscreener.com/solana/3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC,daily scan
 2026-12-25,breakouts,星星人,bsc,4429.3,Unclassified,356.06,3.57,1.01,8.07,2.84,goplus,https://dexscreener.com/bsc/0x2412D5169DE275bc07468614948eBAD569e43441,daily scan
+2026-12-26,shortlist,CHUMP,robinhood,1352.4,Unclassified,1.56,54.41,2.37,6.67,147.96,explorer,https://dexscreener.com/robinhood/0x714442e9A611f8561A7dF108D6d925132937cFb8,daily scan
+2026-12-26,shortlist,NIO,solana,594.0,Unclassified,1.26,64.97,1.87,10.22,65.36,rugcheck,https://dexscreener.com/solana/B4Wmjc6PvjCtU3qSVS3eTT9Mr4M5V5jBkRQctWANTc71,daily scan
+2026-12-26,shortlist,OVPP,base,752.7,Unclassified,1.54,43.48,1.18,-9.17,283.72,goplus,https://dexscreener.com/base/0xe2444fAa67022125A059c19d5737D8e4Dad251fA,daily scan
+2026-12-26,shortlist,PINO,solana,1255.6,AI,1.03,72.95,1.39,-6.96,87.19,rugcheck,https://dexscreener.com/solana/BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD,daily scan
+2026-12-26,shortlist,TWO,solana,1294.8,Unclassified,1.06,78.78,0.73,-13.01,16.52,rugcheck,https://dexscreener.com/solana/HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo,daily scan
+2026-12-26,shortlist,币安不打羊,bsc,532.6,KOL / personality,1.55,43.87,0.76,16.58,10.7,goplus,https://dexscreener.com/bsc/0xD367228572ecEF90256efF50Ff9d854e9966BC0e,daily scan
+2026-12-26,igniting,CHUMP,robinhood,1352.4,Unclassified,1.56,54.41,2.37,6.67,147.96,explorer,https://dexscreener.com/robinhood/0x714442e9A611f8561A7dF108D6d925132937cFb8,daily scan
+2026-12-26,early watch,BEAT,solana,270.3,Unclassified,4.1,86.79,0.29,-2.15,13.8,rugcheck,https://dexscreener.com/solana/12y22NrWKkEM7evms59xr8VFcBoLu1aqspmtv77DQXv2,daily scan
+2026-12-26,early watch,QUADRA,base,290.9,Unclassified,29.09,41.28,0.0,,1.18,goplus,https://dexscreener.com/base/0xe8c2e15e1eb4ab521b9e7e7847da9c16380de1a5697731eb959f0cb82a17935a,daily scan
+2026-12-26,early watch,RATTLE,solana,202.3,Unclassified,141.83,52.25,0.8,-11.19,6.95,rugcheck,https://dexscreener.com/solana/AiGRqBm8zaM3ZKrEdDCg3bsTZYoh2YBvx71hzUSz5AXA,daily scan
+2026-12-26,early watch,ZECT,solana,213.1,Gold / BTC proxies,4.65,71.6,0.6,-30.49,1.64,rugcheck,https://dexscreener.com/solana/BD78xDvYTnxaGBCyttGisNMY6pmz5kdMTuZvDLQiB5mF,daily scan
+2026-12-26,early watch,ZFI,base,248.2,Unclassified,22.65,6.87,1.05,-17.64,1.84,goplus,https://dexscreener.com/base/0x661bF5e85B1Af93E39cd084A1bcd8a65f4899aEc,daily scan
+2026-12-26,early watch,屎壳郎,bsc,337.8,Launchpad / infra,1.14,65.11,0.65,-1.9,18.03,goplus,https://dexscreener.com/bsc/0x721548d23F766a38800dD147e5289327cc6F825A,daily scan
+2026-12-26,early watch,我羊你啊,bsc,452.3,Classic memes,1.43,43.88,0.32,-4.51,13.65,goplus,https://dexscreener.com/bsc/0x248D382F41C5F2983971aE58444A9Df755DcEeB1,daily scan
+2026-12-26,breakouts,ASTERMAS,ethereum,9471.7,Unclassified,5789.17,16.19,1.2,16.74,1.22,goplus,https://dexscreener.com/ethereum/0x10e9e367a22dfd0271dadaf27006ebe3eb0209286136035ec0152bc94dd12598,daily scan
+2026-12-26,breakouts,BEAST,ink,2242.2,Unclassified,1.86,12.55,1.81,9.81,596.2,goplus,https://dexscreener.com/ink/0xd3230D19e1F2B9eA8B54cb8e16eDc58b89FD004E,daily scan
+2026-12-26,breakouts,FLOKIMAS,ethereum,23652.8,Unclassified,12911.12,34.01,1.02,-30.98,1.68,goplus,https://dexscreener.com/ethereum/0x53b6967430f1d87341941ce956818f7fc8dbacb94b82a34da811455980d6fcaa,daily scan
+2026-12-26,breakouts,GRINCHMAS,ethereum,2194.0,Unclassified,1271.73,43.61,0.64,6.87,2.01,goplus,https://dexscreener.com/ethereum/0xf17fdc85884d4278d4ff5786a71cf3d84fe3245e0c807940273bd2e0d8602c3e,daily scan
+2026-12-26,breakouts,INKU,ink,10552.9,Dog & animal memes,6741.67,28.71,1.02,-23.39,5.17,goplus,https://dexscreener.com/ink/0x677d2a3036c46a2693ac0c564b2d4777d70aec8b42a2543590c38b5c1a5a423b,daily scan
+2026-12-26,breakouts,PEPIUS,ethereum,6660.3,Unclassified,4568.32,21.84,1.16,-26.17,1.97,goplus,https://dexscreener.com/ethereum/0x8a3cced7cac6bd9116fb43158459ab31b6ad55cacb430533db072f92770cc1ca,daily scan
+2026-12-26,breakouts,RIZOMAS,ethereum,7699.0,Unclassified,3805.4,19.78,1.28,67.18,1.83,goplus,https://dexscreener.com/ethereum/0x6cb54b4663c08dc6405a22f7e8f00f0cd86296e45e2e7a5d7c6e36b0dc159abe,daily scan
