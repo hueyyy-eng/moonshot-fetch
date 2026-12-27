@@ -2113,3 +2113,18 @@ scan_date,list,symbol,chain,mcap_k,narrative,run_x_off_7d_low,pct_below_high,vol
 2026-12-26,breakouts,PEPIUS,ethereum,6660.3,Unclassified,4568.32,21.84,1.16,-26.17,1.97,goplus,https://dexscreener.com/ethereum/0x8a3cced7cac6bd9116fb43158459ab31b6ad55cacb430533db072f92770cc1ca,daily scan
 2026-12-26,breakouts,RIZOMAS,ethereum,7699.0,Unclassified,3805.4,19.78,1.28,67.18,1.83,goplus,https://dexscreener.com/ethereum/0x6cb54b4663c08dc6405a22f7e8f00f0cd86296e45e2e7a5d7c6e36b0dc159abe,daily scan
 2026-12-26,breakouts,币安羊行,bsc,3216.5,Unclassified,166.8,0.0,0.91,27.98,1.4,goplus,https://dexscreener.com/bsc/0x4F01c024be25da79733e8E7E7ff176F6112aDd3F,evening scan
+2026-12-27,shortlist,INFLUXDB,base,1789.1,Unclassified,2.58,97.78,0.97,-0.25,289.82,goplus,https://dexscreener.com/base/0xfcD18d8a9739EdF143123F1C38a8a22Bf52790a3,daily scan
+2026-12-27,shortlist,OVPP,base,1010.6,Unclassified,2.09,23.26,1.62,16.84,284.72,goplus,https://dexscreener.com/base/0xe2444fAa67022125A059c19d5737D8e4Dad251fA,daily scan
+2026-12-27,pullback,$1,solana,1259.5,AI,5.26,41.74,2.96,-6.04,762.49,rugcheck,https://dexscreener.com/solana/HzLxx6SoViXoqB2KYDGT1gWEckZ9ooRnv8n3xN6uvfez,daily scan
+2026-12-27,igniting,OVPP,base,1010.6,Unclassified,2.09,23.26,1.62,16.84,284.72,goplus,https://dexscreener.com/base/0xe2444fAa67022125A059c19d5737D8e4Dad251fA,daily scan
+2026-12-27,momentum,HELP,solana,1464.0,Unclassified,55.55,63.56,0.39,1.43,1.69,rugcheck,https://dexscreener.com/solana/HtZPyCXWLnoMGpN4Fn18bBxivGeD99xSvwVHdqvHcQ44,daily scan
+2026-12-27,momentum,全球我最富,bsc,1088.1,Unclassified,62.73,0.46,0.51,83.37,2.64,goplus,https://dexscreener.com/bsc/0xE00912cDDC49C4edE1336770553B3894357ef600,daily scan
+2026-12-27,early watch,JOB,solana,245.1,Dog & animal memes,1.19,96.86,0.91,-0.29,60.22,rugcheck,https://dexscreener.com/solana/HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8,daily scan
+2026-12-27,early watch,Marvin,bsc,265.3,Unclassified,1.83,59.99,0.21,-11.27,40.85,goplus,https://dexscreener.com/bsc/0x6b3551581021ADd54492c680b72916d4bF42C59a,daily scan
+2026-12-27,early watch,ZFI,base,497.5,Unclassified,32.79,1.6,1.02,28.94,2.83,goplus,https://dexscreener.com/base/0x661bF5e85B1Af93E39cd084A1bcd8a65f4899aEc,daily scan
+2026-12-27,early watch,屎壳郎,bsc,230.2,Launchpad / infra,1.09,74.62,0.51,-8.91,19.02,goplus,https://dexscreener.com/bsc/0x721548d23F766a38800dD147e5289327cc6F825A,daily scan
+2026-12-27,early watch,币安不打羊,bsc,492.3,Unclassified,53.87,45.77,0.78,-35.85,1.15,goplus,https://dexscreener.com/bsc/0x73CFecBF1b9eaA128C1009572cdA88df48324345,daily scan
+2026-12-27,early watch,币安不打羊,bsc,438.8,KOL / personality,1.41,48.86,0.62,5.16,11.7,goplus,https://dexscreener.com/bsc/0xD367228572ecEF90256efF50Ff9d854e9966BC0e,daily scan
+2026-12-27,early watch,我羊你啊,bsc,416.8,Classic memes,1.53,40.16,0.79,-8.88,14.64,goplus,https://dexscreener.com/bsc/0x248D382F41C5F2983971aE58444A9Df755DcEeB1,daily scan
+2026-12-27,breakouts,BE,bsc,2119.2,Unclassified,152.86,3.01,1.0,36.8,1.51,goplus,https://dexscreener.com/bsc/0x650953549d97D49Ea1EF6A75122528355419cbBC,daily scan
+2026-12-27,breakouts,币安羊行,bsc,5315.9,Unclassified,458.87,0.0,0.94,22.95,1.95,goplus,https://dexscreener.com/bsc/0x4F01c024be25da79733e8E7E7ff176F6112aDd3F,daily scan
