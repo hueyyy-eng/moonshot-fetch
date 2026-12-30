@@ -2194,3 +2194,24 @@ scan_date,list,symbol,chain,mcap_k,narrative,run_x_off_7d_low,pct_below_high,vol
 2026-12-29,breakouts,INFLUXDB,base,2088.1,Unclassified,3.23,95.04,1.12,25.55,291.9,goplus,https://dexscreener.com/base/0xfcD18d8a9739EdF143123F1C38a8a22Bf52790a3,daily scan
 2026-12-29,breakouts,MEOWZILLA,solana,2368.9,Dog & animal memes,28.18,13.23,1.18,-12.28,1.28,rugcheck,https://dexscreener.com/solana/CX6rBZrxjmy7WUEnXzyUq9StqDnAFEBr4RUAmPDrrLyF,daily scan
 2026-12-29,breakouts,MSTRc,base,2034.1,Tokenised equities,1.12,26.93,0.79,-1.38,68.45,goplus,https://dexscreener.com/base/0x988B949de9d3A3d2172F22C19694c7a5148c9E87,evening scan
+2026-12-30,shortlist,LAMPORT,solana,724.6,AI,2.84,69.14,2.31,24.67,54.2,rugcheck,https://dexscreener.com/solana/2ZJpQEnyTugE237Cs9X5FHPrXhPauC6DBx5jLV5FqyV7,daily scan
+2026-12-30,shortlist,OVPP,base,756.0,Unclassified,1.18,43.83,0.92,-10.67,287.71,goplus,https://dexscreener.com/base/0xe2444fAa67022125A059c19d5737D8e4Dad251fA,daily scan
+2026-12-30,shortlist,QUADRA,base,1115.3,Tokenised equities,1.87,70.93,0.42,12.26,34.79,goplus,https://dexscreener.com/base/0x171f3d70f40311ba100de002fdc7a62cdbc04451b3d87f0f65a0217fc20f0393,daily scan
+2026-12-30,shortlist,SOLC,solana,1245.6,Unclassified,2.45,79.0,1.52,7.52,9.0,rugcheck,https://dexscreener.com/solana/3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC,daily scan
+2026-12-30,pullback,CAS20,bsc,1037.8,Unclassified,107.17,51.14,0.88,-28.3,1.25,goplus,https://dexscreener.com/bsc/0x35A5AE8EfAbf9067f27DEfcEd41a4d305F5a3C47,daily scan
+2026-12-30,pullback,GMC,bsc,848.5,Unclassified,36.46,68.07,0.51,12.74,3.68,goplus,https://dexscreener.com/bsc/0xe59D17207BcB47F6A3C7A6fcac4809B9838E9128,daily scan
+2026-12-30,igniting,LAMPORT,solana,724.6,AI,2.84,69.14,2.31,24.67,54.2,rugcheck,https://dexscreener.com/solana/2ZJpQEnyTugE237Cs9X5FHPrXhPauC6DBx5jLV5FqyV7,daily scan
+2026-12-30,igniting,SOLC,solana,1245.6,Unclassified,2.45,79.0,1.52,7.52,9.0,rugcheck,https://dexscreener.com/solana/3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC,daily scan
+2026-12-30,momentum,Max,solana,1769.1,KOL / personality,288.28,4.9,1.77,114.0,2.17,rugcheck,https://dexscreener.com/solana/3MuAdn4XziMwHBuj3eheBrZPuKUpAmPF14SK1zwzDJoJ,daily scan
+2026-12-30,early watch,486,solana,274.3,AI,5.5,41.63,0.73,-4.63,86.49,rugcheck,https://dexscreener.com/solana/Gkh1tQPmvUBy3ZswpSpBbpTkTrfkH4TkYKaAbqw944KM,daily scan
+2026-12-30,early watch,NIO,solana,481.3,Unclassified,1.16,72.74,1.53,-10.83,69.35,rugcheck,https://dexscreener.com/solana/B4Wmjc6PvjCtU3qSVS3eTT9Mr4M5V5jBkRQctWANTc71,daily scan
+2026-12-30,early watch,PANGEA,robinhood,336.9,Unclassified,3.44,35.98,0.68,30.4,69.34,explorer,https://dexscreener.com/robinhood/0xcfe04bc182706f8683f4f486104b52fb6a4115cfe9e4471c468fca65703f9b9d,daily scan
+2026-12-30,early watch,Poppy,solana,258.0,Unclassified,3.69,61.3,3.67,52.17,22.37,rugcheck,https://dexscreener.com/solana/GR2Fb1RPzX6xqwFEx1TF3hNAuckDhxvG21Vqf2yNz5JL,daily scan
+2026-12-30,early watch,RUSHPAD,solana,274.6,Launchpad / infra,,,0.96,14.58,2.16,rugcheck,https://dexscreener.com/solana/6gzcYRrJ6ftABxoHapEnCMYsTs9uBQ8R16YfE1T3ZLeb,daily scan
+2026-12-30,early watch,TWO,solana,384.9,Unclassified,1.12,93.68,0.8,-5.07,20.51,rugcheck,https://dexscreener.com/solana/HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo,daily scan
+2026-12-30,early watch,XUEQIU,bsc,376.6,Unclassified,5.6,16.77,0.85,19.4,7.85,goplus,https://dexscreener.com/bsc/0x157D24619EF7DeCE3c9310816F69D59f31814B9D,daily scan
+2026-12-30,early watch,喜羊羊,bsc,453.3,Unclassified,20.14,53.83,0.04,0.61,2.63,goplus,https://dexscreener.com/bsc/0xa7549Ed287175aCc035e826C847a50BDfA311f7a,daily scan
+2026-12-30,early watch,我羊你啊,bsc,296.9,Classic memes,2.35,41.42,0.14,-3.24,17.64,goplus,https://dexscreener.com/bsc/0x248D382F41C5F2983971aE58444A9Df755DcEeB1,daily scan
+2026-12-30,early watch,羊羊得亿,bsc,405.0,Unclassified,35.14,51.61,0.74,4.97,2.54,goplus,https://dexscreener.com/bsc/0x4AC1e84b3EA002E5c6c27d7982585F14AcC64529,daily scan
+2026-12-30,breakouts,2027,solana,2140.2,Classic memes,140.88,41.48,1.58,4.08,1.86,rugcheck,https://dexscreener.com/solana/Rd3cUubAvp1V43QhGGsqunFbpSDnBU8a7iykyVM5CDN,daily scan
+2026-12-30,breakouts,INFLUXDB,base,2098.9,Unclassified,3.02,93.57,0.89,-3.09,292.82,goplus,https://dexscreener.com/base/0xfcD18d8a9739EdF143123F1C38a8a22Bf52790a3,daily scan
