@@ -2248,16 +2248,22 @@ scan_date,list,symbol,chain,mcap_k,narrative,run_x_off_7d_low,pct_below_high,vol
 2026-12-31,breakouts,Max,solana,2786.6,KOL / personality,447.4,38.33,0.87,-28.84,3.17,rugcheck,https://dexscreener.com/solana/3MuAdn4XziMwHBuj3eheBrZPuKUpAmPF14SK1zwzDJoJ,daily scan
 2027-01-01,shortlist,GMC,bsc,578.1,Unclassified,,,0.37,6.55,5.68,goplus,https://dexscreener.com/bsc/0xe59D17207BcB47F6A3C7A6fcac4809B9838E9128,daily scan
 2027-01-01,shortlist,HIMS,robinhood,1545.5,Tokenised equities,1.02,23.92,1.02,-0.9,125.18,explorer,https://dexscreener.com/robinhood/0x67983c0d78cea3a8b4a5cc283feeeefd278a8ae5c6504b983b0c72bde13d1c0c,daily scan
+2027-01-01,shortlist,INFLUXDB,base,1624.7,Unclassified,1.72,96.33,0.99,41.81,295.36,goplus,https://dexscreener.com/base/0xfcD18d8a9739EdF143123F1C38a8a22Bf52790a3,evening scan
 2027-01-01,shortlist,LAMPORT,solana,560.2,AI,1.64,77.46,0.92,-1.05,56.2,rugcheck,https://dexscreener.com/solana/2ZJpQEnyTugE237Cs9X5FHPrXhPauC6DBx5jLV5FqyV7,daily scan
 2027-01-01,shortlist,MSFT,robinhood,1716.5,Tokenised equities,1.04,4.81,0.84,-1.79,94.95,explorer,https://dexscreener.com/robinhood/0x18074ca08154f613c70444ef22793ff1875e9bdc92bab25a5ee0f39107c77258,daily scan
 2027-01-01,shortlist,ZOGE,solana,1972.7,Gold / BTC proxies,1.99,13.35,0.91,-0.7,24.08,rugcheck,https://dexscreener.com/solana/uQSejNKHSTUSxKz3a33G9ZT5F3YFN4HaUG1aYZMkFye,daily scan
 2027-01-01,pullback,AINN,solana,1303.4,AI,94.47,42.97,0.48,25.5,1.82,rugcheck,https://dexscreener.com/solana/8hQmHW8rAgQ9DfkQGJVr7qTr9WgAUG5MazYw3963phL8,daily scan
 2027-01-01,early watch,Ave人生,bsc,202.7,Unclassified,7.72,68.13,0.27,25.06,5.5,goplus,https://dexscreener.com/bsc/0xE9BE05A9C7ebc52f5847674eD7E1dBBb7e61c3AA,daily scan
+2027-01-01,early watch,FCR,base,266.6,Unclassified,16.15,33.56,0.0,,1.14,goplus,https://dexscreener.com/base/0xa69b87276a52465f88ffa1da3b698d22bb2dc4dfa1bbc4ea28b29948f7fb08c5,evening scan
+2027-01-01,early watch,HOUDINI,elysium,431.5,AI,3.7,10.7,0.4,-13.01,19.84,nodata,https://dexscreener.com/elysium/0xe40cd70060d311740fbbfe77d04a92eab250afeaf7a0d70b3ed57e1e9d719e2b,evening scan
+2027-01-01,early watch,NEWEDEN,base,247.6,Unclassified,22.42,4.41,0.0,,1.15,goplus,https://dexscreener.com/base/0x8bdc0e04668c14fba7966e91a730b837b6d8699f69b4ba86e61a5ad356152236,evening scan
 2027-01-01,early watch,OpiumBird,solana,318.5,Dog & animal memes,1.43,76.82,1.17,-20.74,342.13,rugcheck,https://dexscreener.com/solana/2AQY8FQfVxeAJAT1fQkPGbBzqEDCjp9iVcgGxvfydvdL,daily scan
 2027-01-01,early watch,PANGEA,robinhood,413.7,Unclassified,4.19,22.1,0.23,-6.22,71.34,explorer,https://dexscreener.com/robinhood/0xcfe04bc182706f8683f4f486104b52fb6a4115cfe9e4471c468fca65703f9b9d,daily scan
 2027-01-01,early watch,RUSHPAD,solana,237.8,Launchpad / infra,,,0.82,15.03,4.16,rugcheck,https://dexscreener.com/solana/6gzcYRrJ6ftABxoHapEnCMYsTs9uBQ8R16YfE1T3ZLeb,daily scan
 2027-01-01,early watch,全球我最富,bsc,499.1,Unclassified,18.11,71.8,0.19,14.15,7.63,goplus,https://dexscreener.com/bsc/0xE00912cDDC49C4edE1336770553B3894357ef600,daily scan
 2027-01-01,early watch,大结果,bsc,346.9,Unclassified,9.59,56.49,0.57,-12.24,2.48,goplus,https://dexscreener.com/bsc/0xB26DD01eC02774EE48B8868925b676E50748a30E,daily scan
+2027-01-01,early watch,我羊你啊,bsc,296.9,Classic memes,2.4,40.56,1.51,14.86,20.18,goplus,https://dexscreener.com/bsc/0x248D382F41C5F2983971aE58444A9Df755DcEeB1,evening scan
 2027-01-01,early watch,羊羊得亿,bsc,287.9,Unclassified,19.62,72.99,0.4,30.22,4.54,goplus,https://dexscreener.com/bsc/0x4AC1e84b3EA002E5c6c27d7982585F14AcC64529,daily scan
 2027-01-01,breakouts,Imagine,solana,2067.9,Unclassified,3.85,32.62,0.64,8.73,139.23,rugcheck,https://dexscreener.com/solana/4uUZpgTTnksnD8cwAD3wxsxPcPpxcKvoYwyKHLDfmon1,daily scan
 2027-01-01,breakouts,Max,solana,3081.0,KOL / personality,484.97,34.99,0.45,-5.42,4.17,rugcheck,https://dexscreener.com/solana/3MuAdn4XziMwHBuj3eheBrZPuKUpAmPF14SK1zwzDJoJ,daily scan
+2027-01-01,breakouts,ZOGE,solana,2069.0,Gold / BTC proxies,1.99,13.35,0.52,1.77,24.61,rugcheck,https://dexscreener.com/solana/uQSejNKHSTUSxKz3a33G9ZT5F3YFN4HaUG1aYZMkFye,evening scan
